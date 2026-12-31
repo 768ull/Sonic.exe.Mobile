@@ -59,10 +59,10 @@ def main() -> None:
     line(report, "ARQUIVOS INDIVIDUAIS DO RELEASE")
     standalones = ["SONIC.EXE", "Sonic7.exe", "data.win"]
     for name in standalones:
-        path = ASSETS / name
+        path = ASSETS / ("data.win.release" if name == "data.win" and (ASSETS / "data.win.release").is_file() else name)
         if not path.is_file():
             raise SystemExit(f"Release asset missing: {path}")
-        line(report, f"{name}: {path.stat().st_size} bytes | sha256 {sha(path)}")
+        line(report, f"{name} AVULSO: {path.stat().st_size} bytes | sha256 {sha(path)}")
 
     parts = sorted(EXTRACTED.glob("**/SONIC.EXE.part*"),
                    key=lambda p: int(p.name.rsplit("part", 1)[1]))
@@ -78,7 +78,7 @@ def main() -> None:
     line(report)
     line(report, "COMPARAÇÃO DOS ARQUIVOS AVULSOS COM O CABINET EXTRAÍDO")
     for name in ("Sonic7.exe", "data.win"):
-        external = ASSETS / name
+        external = ASSETS / ("data.win.release" if name == "data.win" and (ASSETS / "data.win.release").is_file() else name)
         inside = CAB / name
         if inside.is_file():
             same = sha(external) == sha(inside)
