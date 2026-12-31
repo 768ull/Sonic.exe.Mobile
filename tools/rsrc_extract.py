@@ -14,6 +14,7 @@ def main():
 
     MAGICS = [
         (b'PK\x03\x04', 'zip'),
+        (b'MSCF', 'cab'),
         (b'Rar!\x1a\x07', 'rar'),
         (b'7z\xbc\xaf\x27\x1c', '7z'),
         (b'\x89PNG', 'png'),
@@ -100,7 +101,7 @@ def main():
                         blob = data[foff:foff + dsize]
                         kind = detect(blob[:16]) or 'desconhecido'
                         w('RECURSO %-50s tamanho=%d tipo=%s fileoff=0x%x' % (cur, dsize, kind, foff))
-                        if kind in ('zip', 'rar', '7z', 'pe', 'gzip', 'bzip2', 'form(gm?)'):
+                        if kind in ('zip', 'rar', '7z', 'pe', 'gzip', 'bzip2', 'form(gm?)', 'cab'):
                             safe = cur.replace('/', '_').strip('_') + '.' + kind.split('(')[0]
                             outp = os.path.join('carved', safe)
                             with open(outp, 'wb') as f:
