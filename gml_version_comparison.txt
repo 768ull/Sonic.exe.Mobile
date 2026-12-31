@@ -1,0 +1,12 @@
+COMPARAÇÃO DOS CÓDIGOS GML: data.win DO INSTALADOR x data.win SOLTO
+GML no instalador: 345
+GML no arquivo solto: 345
+Somente no instalador: 0
+Somente no arquivo solto: 0
+Com conteúdo diferente: 0
+
+ARQUIVOS DIFERENTES:
+
+SOMENTE NO INSTALADOR:
+
+SOMENTE NO ARQUIVO SOLTO:

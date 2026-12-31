@@ -1,0 +1,3 @@
+Sons encontrados: 44
+Sons exportados: 30
+Sons sem dados internos/grupo disponivel: 14

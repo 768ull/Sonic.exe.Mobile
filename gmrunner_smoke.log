@@ -1,0 +1,56 @@
+[load] /home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/converted_game/data.win read and parsed in 0.00s
+[runner] 1 functions are not implemented yet: YoYo_AddVirtualKey
+[load] code 0.00s, textures 0.00s (11 pages), audio 0.00s, global scripts 0.00s
+[load] first room 0.00s
+**********************************.
+Sonic.EXE by MY5TCrimson. Initializing...
+Initialized. Starting the Nightmare.
+**********************************.
+**********************************.
+Sonic.EXE by MY5TCrimson. Initializing...
+Initialized. Starting the Nightmare.
+**********************************.
+[gml] variable view_yview read before being set in gml_Object_obj_rings_controller_Draw_0 (step 1532, room rm_stgHill)
+[gml] variable view_xview read before being set in gml_Object_obj_rings_controller_Draw_0 (step 1532, room rm_stgHill)
+[gml] unable to add a string and a number in gml_Object_obj_playerMain_Step_0 (step 1588, room rm_stgHill)
+[gml] write of hideandseek to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] write of sprite_index to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] write of image_speed to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] variable y read before being set in gml_Object_obj_hidden0bridge1_Create_0 (step 1891, room rm_stgHidden0)
+[gml] write of image_blend to object 3 with no instances in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable background_yscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable background_xscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable room_speed read before being set in gml_Object_obj_v5ScreamTimer_Create_0 (step 2161, room rm_stgV5)
+[gml] variable x read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable image_index read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable sprite_index read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable os_type read before being set in gml_Object_obj_round2_Draw_0 (step 2522, room rm_round2)
+
+==== smoke test: SONIC.EXE
+GameMaker:  GameMaker Studio 1.3-1.4 (build 1354)
+Run:        900 boot steps, then 34 rooms x 90 steps (3960 steps, 0.1 s)
+Result:     0 distinct errors, 0 rooms with errors, 0 runner crashes, 0 unimplemented functions, game_end called 0 times
+
+Errors (event aborted) (0)
+
+Unimplemented engine functions (called, did nothing) (0)
+
+Warnings (15)
+      1x  unable to add a string and a number in gml_Object_obj_playerMain_Step_0
+      1x  variable background_xscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  variable background_yscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  variable image_index read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable os_type read before being set in gml_Object_obj_round2_Draw_0
+      1x  variable room_speed read before being set in gml_Object_obj_v5ScreamTimer_Create_0
+      1x  variable sprite_index read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable view_xview read before being set in gml_Object_obj_rings_controller_Draw_0
+      1x  variable view_yview read before being set in gml_Object_obj_rings_controller_Draw_0
+      1x  variable x read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable y read before being set in gml_Object_obj_hidden0bridge1_Create_0
+      1x  write of hideandseek to object 1 with no instances in gml_Room_rm_stgHide_Create
+      1x  write of image_blend to object 3 with no instances in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  write of image_speed to object 1 with no instances in gml_Room_rm_stgHide_Create
+      1x  write of sprite_index to object 1 with no instances in gml_Room_rm_stgHide_Create
+
+Note: rooms are entered directly, skipping the game's own setup for them, so some errors
+seen only during "rooms" can be artefacts of that. Errors during "boot" happen in normal play.

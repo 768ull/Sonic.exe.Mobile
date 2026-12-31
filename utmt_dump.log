@@ -1,0 +1,1802 @@
+Trying to load file: '/home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/assets/data.win'
+[MESSAGE]: Counting objects of chunk GEN8
+[MESSAGE]: Counting objects of chunk OPTN
+[MESSAGE]: Counting objects of chunk EXTN
+[MESSAGE]: Counting objects of chunk SOND
+[MESSAGE]: Counting objects of chunk SPRT
+[MESSAGE]: Counting objects of chunk BGND
+[MESSAGE]: Counting objects of chunk PATH
+[MESSAGE]: Counting objects of chunk SCPT
+[MESSAGE]: Counting objects of chunk SHDR
+[MESSAGE]: Counting objects of chunk FONT
+[MESSAGE]: Counting objects of chunk TMLN
+[MESSAGE]: Counting objects of chunk OBJT
+[MESSAGE]: Counting objects of chunk ROOM
+[MESSAGE]: Counting objects of chunk DAFL
+[MESSAGE]: Counting objects of chunk TPAG
+[MESSAGE]: Counting objects of chunk CODE
+[MESSAGE]: Counting objects of chunk VARI
+[MESSAGE]: Counting objects of chunk FUNC
+[MESSAGE]: Counting objects of chunk STRG
+[MESSAGE]: Counting objects of chunk TXTR
+[MESSAGE]: Counting objects of chunk AUDO
+[MESSAGE]: Reading chunk GEN8
+[MESSAGE]: Reading chunk OPTN
+[MESSAGE]: Reading chunk EXTN
+[MESSAGE]: Reading chunk SOND
+[MESSAGE]: Reading chunk SPRT
+[MESSAGE]: Reading chunk BGND
+[MESSAGE]: Reading chunk PATH
+[MESSAGE]: Reading chunk SCPT
+[MESSAGE]: Reading chunk SHDR
+[MESSAGE]: Reading chunk FONT
+[MESSAGE]: Reading chunk TMLN
+[MESSAGE]: Reading chunk OBJT
+[MESSAGE]: Reading chunk ROOM
+[MESSAGE]: Reading chunk DAFL
+[MESSAGE]: Reading chunk TPAG
+[MESSAGE]: Reading chunk CODE
+[MESSAGE]: Reading chunk VARI
+[MESSAGE]: Reading chunk FUNC
+[MESSAGE]: Reading chunk STRG
+[MESSAGE]: Reading chunk TXTR
+[MESSAGE]: Reading chunk AUDO
+[MESSAGE]: Resolving resource IDs...
+Output directory has been set to /home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/analysis_dump
+Dumping gml_Script_startup
+Dumping gml_Script_createStatic
+Dumping gml_Object_obj_playerMain_Create_0
+Dumping gml_Object_obj_playerMain_Alarm_1
+Dumping gml_Object_obj_playerMain_Step_1
+Dumping gml_Object_obj_playerMain_Step_0
+Dumping gml_Object_obj_playerMain_Collision_128
+Dumping gml_Object_obj_playerMain_Collision_127
+Dumping gml_Object_obj_playerMain_Collision_126
+Dumping gml_Object_obj_playerMain_Collision_125
+Dumping gml_Object_obj_playerMain_Collision_123
+Dumping gml_Object_obj_playerMain_Collision_122
+Dumping gml_Object_obj_playerMain_Collision_104
+Dumping gml_Object_obj_playerMain_Collision_54
+Dumping gml_Object_obj_playerMain_Collision_17
+Dumping gml_Object_obj_playerMain_Collision_16
+Dumping gml_Object_obj_playerMain_Collision_15
+Dumping gml_Object_obj_playerMain_Keyboard_39
+Dumping gml_Object_obj_playerMain_Keyboard_37
+Dumping gml_Object_obj_playerMain_KeyPress_32
+Dumping gml_Object_obj_playerMain_KeyRelease_39
+Dumping gml_Object_obj_playerMain_KeyRelease_37
+Dumping gml_Object_obj_tailsSpriteMask_Create_0
+Dumping gml_Object_obj_tailsSpriteMask_Step_0
+Dumping gml_Object_obj_tailsSpriteMask_Draw_0
+Dumping gml_Object_obj_sonicSpriteMask_Create_0
+Dumping gml_Object_obj_sonicSpriteMask_Step_0
+Dumping gml_Object_obj_sonicSpriteMask_Draw_0
+Dumping gml_Object_obj_knuxSpriteMask_Create_0
+Dumping gml_Object_obj_knuxSpriteMask_Step_0
+Dumping gml_Object_obj_robotnikSpriteMask_Create_0
+Dumping gml_Object_obj_robotnikSpriteMask_Step_0
+Dumping gml_Object_obj_tailsJumpMask_Create_0
+Dumping gml_Object_obj_tailsJumpMask_Step_0
+Dumping gml_Object_obj_tailsJumpMask_Draw_0
+Dumping gml_Object_obj_sonicJumpMask_Create_0
+Dumping gml_Object_obj_sonicJumpMask_Step_0
+Dumping gml_Object_obj_knuxJumpMask_Create_0
+Dumping gml_Object_obj_knuxJumpMask_Step_0
+Dumping gml_Object_obj_negaRing_Create_0
+Dumping gml_Object_obj_negaRing_Destroy_0
+Dumping gml_Object_obj_negaRing_Alarm_0
+Dumping gml_Object_obj_negaRing_Collision_0
+Dumping gml_Object_obj_touchControl_Create_0
+Dumping gml_Object_obj_touchControl_Draw_64
+Dumping gml_Object_obj_selectCursor_Create_0
+Dumping gml_Object_obj_selectCursor_Alarm_1
+Dumping gml_Object_obj_selectCursor_Alarm_0
+Dumping gml_Object_obj_selectCursor_KeyPress_13
+Dumping gml_Object_obj_selectStatic_Create_0
+Dumping gml_Object_obj_hudKnuxPunch_Draw_0
+Dumping gml_Object_obj_hudIcon_Draw_0
+Dumping gml_Object_obj_hudMain_Create_0
+Dumping gml_Object_obj_hudMain_Alarm_0
+Dumping gml_Object_obj_hudMain_Draw_0
+Dumping gml_Object_obj_score_controller_Create_0
+Dumping gml_Object_obj_score_controller_Draw_0
+Dumping gml_Object_obj_rings_controller_Create_0
+Dumping gml_Object_obj_rings_controller_Draw_0
+Dumping gml_Object_obj_countup_controller_Create_0
+Dumping gml_Object_obj_countup_controller_Step_0
+Dumping gml_Object_obj_countup_controller_Other_5
+Dumping gml_Object_obj_countup_controller_Draw_0
+Dumping gml_Object_obj_static_Create_0
+Dumping gml_Object_obj_static_Alarm_0
+Dumping gml_Object_obj_static_Other_5
+Dumping gml_Object_obj_static_Draw_0
+Dumping gml_Object_obj_staticTrans_Create_0
+Dumping gml_Object_obj_staticTrans_Draw_0
+Dumping gml_Object_obj_fadeOut_Create_0
+Dumping gml_Object_obj_fadeOut_Draw_0
+Dumping gml_Object_obj_fadeIn_Create_0
+Dumping gml_Object_obj_fadeIn_Draw_0
+Dumping gml_Object_obj_gameOverText_Create_0
+Dumping gml_Object_obj_gameOverText_Alarm_0
+Dumping gml_Object_obj_startup_Create_0
+Dumping gml_Object_obj_startup_Alarm_0
+Dumping gml_Object_obj_hillLoader_Create_0
+Dumping gml_Object_obj_hillLoader_Alarm_0
+Dumping gml_Object_obj_ycrLoader_Create_0
+Dumping gml_Object_obj_ycrLoader_Alarm_0
+Dumping gml_Object_obj_robotnikLoading_Create_0
+Dumping gml_Object_obj_robotnikLoading_Alarm_0
+Dumping gml_Object_obj_STGEntryBall_Create_0
+Dumping gml_Object_obj_STGEntryBall_Alarm_0
+Dumping gml_Object_obj_STGEntryText_Hill_Create_0
+Dumping gml_Object_obj_STGEntryText_Hill_Alarm_0
+Dumping gml_Object_obj_STGEntryText_Hide_Create_0
+Dumping gml_Object_obj_STGEntryText_Hide_Alarm_0
+Dumping gml_Object_obj_STGEntryText_YCR_Create_0
+Dumping gml_Object_obj_STGEntryText_YCR_Alarm_0
+Dumping gml_Object_obj_STGEntryText_FFFFFF_Create_0
+Dumping gml_Object_obj_STGEntryText_FFFFFF_Alarm_0
+Dumping gml_Object_obj_STGEntryText_robotnik_Create_0
+Dumping gml_Object_obj_STGEntryText_robotnik_Alarm_0
+Dumping gml_Object_obj_STGEntryTimer_Hill_Create_0
+Dumping gml_Object_obj_STGEntryTimer_Hill_Alarm_0
+Dumping gml_Object_obj_STGEntryTimer_Hide_Create_0
+Dumping gml_Object_obj_STGEntryTimer_Hide_Alarm_0
+Dumping gml_Object_obj_STGEntryTimer_YCR_Create_0
+Dumping gml_Object_obj_STGEntryTimer_YCR_Alarm_0
+Dumping gml_Object_obj_STGEntryTimer_robotnik_Create_0
+Dumping gml_Object_obj_STGEntryTimer_robotnik_Alarm_0
+Dumping gml_Object_obj_STGEntryTimer_ffffff_Create_0
+Dumping gml_Object_obj_STGEntryTimer_ffffff_Alarm_0
+Dumping gml_Object_obj_title666_Create_0
+Dumping gml_Object_obj_title666_Alarm_0
+Dumping gml_Object_obj_titleSonic_Create_0
+Dumping gml_Object_obj_titleSonic_Alarm_1
+Dumping gml_Object_obj_titleSonic_Alarm_0
+Dumping gml_Object_obj_titleSonic_Step_0
+Dumping gml_Object_obj_titleSonic_Other_7
+Dumping gml_Object_obj_titleSonic2_Create_0
+Dumping gml_Object_obj_titleBorder_Create_0
+Dumping gml_Object_obj_titleBorder_Alarm_1
+Dumping gml_Object_obj_titleBorder_Alarm_0
+Dumping gml_Object_obj_hillMsgTimer_Create_0
+Dumping gml_Object_obj_hillMsgTimer_Alarm_0
+Dumping gml_Object_obj_timerEnterSTG2_Create_0
+Dumping gml_Object_obj_timerEnterSTG2_Alarm_0
+Dumping gml_Object_obj_sonicTree_Create_0
+Dumping gml_Object_obj_tailsDummy_Create_0
+Dumping gml_Object_obj_staticIncrease_Create_0
+Dumping gml_Object_obj_staticIncrease_Alarm_1
+Dumping gml_Object_obj_staticIncrease_Alarm_0
+Dumping gml_Object_obj_staticIncrease_Draw_0
+Dumping gml_Object_obj_doge_Alarm_0
+Dumping gml_Object_obj_doge_Collision_0
+Dumping gml_Object_obj_dogeTrigger_Destroy_0
+Dumping gml_Object_obj_dogeTrigger_Collision_0
+Dumping gml_Object_obj_hillWater_Create_0
+Dumping gml_Object_obj_hillWaterfallSmall_Create_0
+Dumping gml_Object_obj_hillWaterfallMid_Create_0
+Dumping gml_Object_obj_hillWaterfallLarge_Create_0
+Dumping gml_Object_obj_hillMusicStop_Destroy_0
+Dumping gml_Object_obj_hillMusicStop_Collision_0
+Dumping gml_Object_obj_hillTailsEvent_Collision_0
+Dumping gml_Object_obj_timerStaticHill_Create_0
+Dumping gml_Object_obj_timerStaticHill_Alarm_1
+Dumping gml_Object_obj_timerStaticHill_Alarm_0
+Dumping gml_Object_obj_msgPlay_Create_0
+Dumping gml_Object_obj_msgPlay_Destroy_0
+Dumping gml_Object_obj_msgPlay_Alarm_1
+Dumping gml_Object_obj_msgPlay_Alarm_0
+Dumping gml_Object_obj_tailsDieTimer_Create_0
+Dumping gml_Object_obj_tailsDieTimer_Alarm_0
+Dumping gml_Object_obj_msgTooSlow_Create_0
+Dumping gml_Object_obj_msgTooSlow_Alarm_1
+Dumping gml_Object_obj_msgTooSlow_Alarm_0
+Dumping gml_Object_obj_tailsDie_Create_0
+Dumping gml_Object_obj_tailsDie_Other_7
+Dumping gml_Object_obj_bloodSplatCentral_Create_0
+Dumping gml_Object_obj_bloodSplatCentral_Other_7
+Dumping gml_Object_obj_sonicKill_Create_0
+Dumping gml_Object_obj_sonicKill_Alarm_0
+Dumping gml_Object_obj_sonicKill_Other_7
+Dumping gml_Object_obj_tailsCry_Create_0
+Dumping gml_Object_obj_tailsCry_Alarm_0
+Dumping gml_Object_obj_tailsCry_Other_7
+Dumping gml_Object_obj_sonicChaseTails_Create_0
+Dumping gml_Object_obj_sonicChaseTails_Destroy_0
+Dumping gml_Object_obj_sonicChaseTails_Alarm_0
+Dumping gml_Object_obj_sonicChaseTails_Collision_0
+Dumping gml_Object_obj_hideFire_Create_0
+Dumping gml_Object_obj_staticTransSmall_Create_0
+Dumping gml_Object_obj_staticTransSmall_Draw_0
+Dumping gml_Object_obj_hideFGFlames_Create_0
+Dumping gml_Object_obj_hideFGFlames_Alarm_0
+Dumping gml_Object_obj_hideFGFlames_Other_7
+Dumping gml_Object_obj_hideSonicAppear_Collision_0
+Dumping gml_Object_obj_sonicFlashTails_Create_0
+Dumping gml_Object_obj_sonicFlashTails_Alarm_0
+Dumping gml_Object_obj_sonicFlashTails_Draw_0
+Dumping gml_Object_obj_knuxGlitch_Create_0
+Dumping gml_Object_obj_knuxGlitch_Alarm_5
+Dumping gml_Object_obj_knuxGlitch_Alarm_4
+Dumping gml_Object_obj_knuxGlitch_Alarm_3
+Dumping gml_Object_obj_knuxGlitch_Alarm_2
+Dumping gml_Object_obj_knuxGlitch_Alarm_1
+Dumping gml_Object_obj_knuxGlitch_Alarm_0
+Dumping gml_Object_obj_colHiddenEntry_Create_0
+Dumping gml_Object_obj_colHiddenEntry_Collision_0
+Dumping gml_Object_obj_msgSouls_Create_0
+Dumping gml_Object_obj_msgSouls_Alarm_1
+Dumping gml_Object_obj_msgSouls_Alarm_0
+Dumping gml_Object_obj_knuxDieTimer_Create_0
+Dumping gml_Object_obj_knuxDieTimer_Alarm_0
+Dumping gml_Object_obj_knuxBlood_Create_0
+Dumping gml_Object_obj_knuxBlood_Other_7
+Dumping gml_Object_obj_knuxDeath_Create_0
+Dumping gml_Object_obj_knuxDeath_Alarm_0
+Dumping gml_Object_obj_sonicAppearKnuxAni_Create_0
+Dumping gml_Object_obj_sonicSmirk1_Create_0
+Dumping gml_Object_obj_sonicSmirk1_Alarm_0
+Dumping gml_Object_obj_knuxCry_Create_0
+Dumping gml_Object_obj_sonicSmokeLeft_Create_0
+Dumping gml_Object_obj_sonicSmokeLeft_Destroy_0
+Dumping gml_Object_obj_sonicSmokeLeft_Collision_0
+Dumping gml_Object_obj_sonicSmokeRight_Create_0
+Dumping gml_Object_obj_sonicSmokeRight_Destroy_0
+Dumping gml_Object_obj_sonicSmokeRight_Collision_0
+Dumping gml_Object_obj_knuxScared_Create_0
+Dumping gml_Object_obj_knuxScared_Alarm_0
+Dumping gml_Object_obj_bloodPipe_Create_0
+Dumping gml_Object_obj_staticTrigger1_Destroy_0
+Dumping gml_Object_obj_staticTrigger1_Collision_0
+Dumping gml_Object_obj_staticTrigger2_Destroy_0
+Dumping gml_Object_obj_staticTrigger2_Collision_0
+Dumping gml_Object_obj_staticTrigger3_Destroy_0
+Dumping gml_Object_obj_staticTrigger3_Collision_0
+Dumping gml_Object_obj_sonicAppearKnux_Collision_0
+Dumping gml_Object_obj_ycrTimer_Create_0
+Dumping gml_Object_obj_ycrTimer_Alarm_1
+Dumping gml_Object_obj_ycrTimer_Alarm_0
+Dumping gml_Object_obj_foundYou_Create_0
+Dumping gml_Object_obj_foundYou_Alarm_1
+Dumping gml_Object_obj_foundYou_Alarm_0
+Dumping gml_Object_obj_hiddenEnterTimer1_Create_0
+Dumping gml_Object_obj_hiddenEnterTimer1_Alarm_0
+Dumping gml_Object_obj_hiddenEnterTimer2_Create_0
+Dumping gml_Object_obj_hiddenEnterTimer2_Alarm_0
+Dumping gml_Object_obj_messageEndgame1_Create_0
+Dumping gml_Object_obj_messageEndgame1_Alarm_0
+Dumping gml_Object_obj_round2_Create_0
+Dumping gml_Object_obj_round2_Alarm_1
+Dumping gml_Object_obj_round2_Alarm_0
+Dumping gml_Object_obj_round2_Draw_0
+Dumping gml_Object_obj_IAMGODText_Create_0
+Dumping gml_Object_obj_IAMGOD_Create_0
+Dumping gml_Object_obj_IAMGOD_Alarm_5
+Dumping gml_Object_obj_IAMGOD_Alarm_4
+Dumping gml_Object_obj_IAMGOD_Alarm_3
+Dumping gml_Object_obj_IAMGOD_Alarm_2
+Dumping gml_Object_obj_IAMGOD_Alarm_1
+Dumping gml_Object_obj_IAMGOD_Alarm_0
+Dumping gml_Object_obj_IAMGOD_Draw_0
+Dumping gml_Object_obj_torch_Create_0
+Dumping gml_Object_obj_robotnikBGTrigger2_Destroy_0
+Dumping gml_Object_obj_robotnikBGTrigger2_Collision_0
+Dumping gml_Object_obj_robotnikBGTrigger3_Destroy_0
+Dumping gml_Object_obj_robotnikBGTrigger3_Collision_0
+Dumping gml_Object_obj_robotnikSonicTrigger_Alarm_0
+Dumping gml_Object_obj_robotnikSonicTrigger_Collision_0
+Dumping gml_Object_obj_robotnikTriggerHidden2_Create_0
+Dumping gml_Object_obj_robotnikTriggerHidden2_Destroy_0
+Dumping gml_Object_obj_robotnikTriggerHidden2_Collision_0
+Dumping gml_Object_obj_hidden2Portal_Alarm_0
+Dumping gml_Object_obj_hidden2Portal_Collision_0
+Dumping gml_Object_obj_hidden0EndCol_Alarm_0
+Dumping gml_Object_obj_hidden0EndCol_Collision_0
+Dumping gml_Object_obj_msgFires_Create_0
+Dumping gml_Object_obj_msgFires_Alarm_2
+Dumping gml_Object_obj_msgFires_Alarm_1
+Dumping gml_Object_obj_hidden0FloorMain_Create_0
+Dumping gml_Object_obj_hidden0FloorMain_Draw_0
+Dumping gml_Object_obj_hiddenStage0EdgeRight_Create_0
+Dumping gml_Object_obj_hiddenStage0EdgeRight_Draw_0
+Dumping gml_Object_obj_hidden0FloorBottom_Create_0
+Dumping gml_Object_obj_hidden0FloorBottom_Draw_0
+Dumping gml_Object_obj_hidden0bridge1_Create_0
+Dumping gml_Object_obj_hidden0bridge1_Draw_0
+Dumping gml_Object_obj_hidden0EdgeLeft_Create_0
+Dumping gml_Object_obj_hidden0EdgeLeft_Draw_0
+Dumping gml_Object_obj_hidden0StairsUp_Create_0
+Dumping gml_Object_obj_hidden0StairsUp_Draw_0
+Dumping gml_Object_obj_hidden0StairsDown_Create_0
+Dumping gml_Object_obj_hidden0StairsDown_Draw_0
+Dumping gml_Object_obj_hidden0LavaTop_Create_0
+Dumping gml_Object_obj_hidden0LavaTop_Draw_0
+Dumping gml_Object_obj_hidden0LavaMain_Create_0
+Dumping gml_Object_obj_hidden0LavaMain_Draw_0
+Dumping gml_Object_obj_hidden1EndTrigger_Alarm_0
+Dumping gml_Object_obj_hidden1EndTrigger_Collision_0
+Dumping gml_Object_obj_hiddenBGScaler_Step_0
+Dumping gml_Object_obj_hiddenBGScaler_Draw_0
+Dumping gml_Object_obj_msgRules_Create_0
+Dumping gml_Object_obj_msgRules_Alarm_1
+Dumping gml_Object_obj_msgRules_Alarm_0
+Dumping gml_Object_obj_hiddenFloor1_Create_0
+Dumping gml_Object_obj_hidden2SonicLaugh_Destroy_0
+Dumping gml_Object_obj_hidden2SonicLaugh_Collision_0
+Dumping gml_Object_obj_hidden2EndTrigger_Alarm_0
+Dumping gml_Object_obj_hidden2EndTrigger_Collision_0
+Dumping gml_Object_obj_hidden2PaletteHandler_Step_0
+Dumping gml_Object_obj_hidden2PaletteHandler_Draw_0
+Dumping gml_Object_obj_v5Endgame_Draw_0
+Dumping gml_Object_obj_V5Static_Create_0
+Dumping gml_Object_obj_V5Static_Destroy_0
+Dumping gml_Object_obj_V5Static_Alarm_0
+Dumping gml_Object_obj_V5Static_Draw_0
+Dumping gml_Object_obj_v5ScreamFace1_Create_0
+Dumping gml_Object_obj_v5ScreamFace1_Step_0
+Dumping gml_Object_obj_v5ScreamFace1_Draw_0
+Dumping gml_Object_obj_v5ScreamFace2_Create_0
+Dumping gml_Object_obj_v5ScreamFace2_Step_0
+Dumping gml_Object_obj_v5ScreamFace2_Draw_0
+Dumping gml_Object_obj_v5ScreamFace3_Create_0
+Dumping gml_Object_obj_v5ScreamFace3_Step_0
+Dumping gml_Object_obj_v5ScreamFace3_Draw_0
+Dumping gml_Object_obj_v5SonicFace_Create_0
+Dumping gml_Object_obj_v5SonicFace_Alarm_1
+Dumping gml_Object_obj_v5SonicFace_Alarm_0
+Dumping gml_Object_obj_v5SonicFace_Step_0
+Dumping gml_Object_obj_v5SonicFace_Draw_0
+Dumping gml_Object_obj_v5ScreamTimer_Create_0
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_9
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_8
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_7
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_6
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_5
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_4
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_3
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_2
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_1
+Dumping gml_Object_obj_v5ScreamTimer_Alarm_0
+Dumping gml_Object_obj_v5ScreamTimer_Draw_0
+Dumping gml_Object_obj_v5Black_Draw_0
+Dumping gml_Object_obj_v5BG_Draw_0
+Dumping gml_Object_obj_v5Warper_Collision_0
+Dumping Timeline_timeline_tailsHill_0
+Dumping Timeline_timeline_tailsHill_1
+Dumping gml_Room_rm_titleScreen_Create
+Dumping gml_Room_rm_select1_Create
+Dumping gml_Room_rm_select2_Create
+Dumping gml_Room_rm_select3_Create
+Dumping gml_Room_rm_gameOver_Create
+Dumping gml_Room_rm_IAMGOD_Create
+Dumping gml_Room_rm_stgHill_Create
+Dumping gml_Room_rm_stgHide_Create
+Dumping gml_Room_rm_stgYCR_Create
+Dumping gml_Room_rm_stgRobotnik_Create
+Dumping gml_Room_rm_stgHidden0_Create
+Dumping gml_Room_rm_stgHidden1_Create
+Dumping gml_Room_rm_stgHidden2_Create
+Dumping gml_Room_rm_stgV5_Create
+Dumping gml_Room_rm_playWithMe_Create
+Dumping gml_Room_rm_youreTooSlow_Create
+Dumping gml_Room_rm_Souls_Create
+Dumping gml_Room_rm_Rules_Create
+Dumping gml_Room_rm_messageFires_Create
+Dumping gml_Room_rm_enterHill_Create
+Dumping gml_Room_rm_enterHide_Create
+Dumping gml_Room_rm_enterYCR_Create
+Dumping gml_Room_rm_enterRobotnik_Create
+Dumping gml_Room_rm_enterHidden1_Create
+Added **********************************.
+Added show_debug_message
+Added Sonic.EXE by MY5TCrimson. Initializing...
+Added playerscore
+Added rings
+Added tails
+Added character
+Added normal
+Added hudState
+Added hudV5Invert
+Added tailsHiddenClear
+Added knuxHiddenClear
+Added robotnikHiddenClear
+Added Initialized. Starting the Nightmare.
+Added room_goto_next
+Added view_yview
+Added view_xview
+Added instance_create
+Added argument0
+Added alarm
+Added var_speed
+Added var_maxspeed
+Added var_jumpheight
+Added var_move
+Added var_gravity
+Added stopped
+Added var_direction
+Added canJump
+Added y
+Added x
+Added knux
+Added robotnik
+Added sonic
+Added visible
+Added hspeed
+Added place_free
+Added gravity
+Added keyboard_check
+Added vspeed
+Added right
+Added left
+Added audio_play_sound
+Added hideandseek
+Added action_sprite_set
+Added sprite_index
+Added image_speed
+Added keyboard_check_released
+Added room
+Added image_index
+Added draw_sprite_ext
+Added col
+Added keyboard_check_pressed
+Added action_set_alarm
+Added action_set_relative
+Added action_effect
+Added action_kill_object
+Added gui_width
+Added gui_height
+Added display_set_gui_size
+Added YoYo_AddVirtualKey
+Added vkup
+Added vkright
+Added vkdown
+Added vkleft
+Added vkenter
+Added vkbackspace
+Added draw_sprite
+Added room_goto
+Added action_sound
+Added background_hspeed
+Added audio_stop_music
+Added action_end_sound
+Added hidden
+Added v5
+Added draw_set_font
+Added draw_set_halign
+Added draw_set_color
+Added string
+Added draw_text
+Added seconds
+Added minutes
+Added hours
+Added count_up
+Added n
+Added room_speed
+Added :0
+Added :
+Added image_blend
+Added alpha
+Added fadeOut
+Added state
+Added instance_destroy
+Added createStatic
+Added action_create_object
+Added startup
+Added action_next_room
+Added 000100000
+Added action_move
+Added 000010000
+Added 000001000
+Added action_another_room
+Added 000000010
+Added depth
+Added background_visible
+Added choose
+Added chance
+Added action_timeline_set
+Added timer
+Added action_if_variable
+Added __b__
+Added tim
+Added background_index
+Added instance_exists
+Added spd
+Added action_color
+Added action_font
+Added os_type
+Added Ready for Round 2, 
+Added USERNAME
+Added environment_get_variable
+Added ?
+Added Ready for Round 2?
+Added color
+Added audio_stop_sound
+Added background_yscale
+Added background_xscale
+Added You're fun to play with, 
+Added .
+Added You're fun to play with, kid.
+Added But this is my world...
+Added Won't be long now...
+Added Soon, 
+Added  will be joining us...
+Added , are you listening?
+Added Soon, you will be joining us...
+Added Hey, are you listening?
+Added background_blend
+Added Why do you keep fighting, 
+Added My game has only just begun.
+Added xScale
+Added yScale
+Added alphaValue
+Added zoom
+Added off
+Added make_colour_rgb
+Added background_colour
+Added You had a chance to comply. Now you've come too far.
+Added Can you hear them? They're trying to tell you something.
+Added Oh, playing with them was such fun... almost as fun as you, 
+Added Oh, playing with them was such fun... almost as fun as you, kid.
+Added There was Gary... and Jake... and Kyle... and Alice... and so many, many more.
+Added It's time your soul joined theirs, 
+Added It's time your soul joined theirs.
+Added view_object
+Added audio_play_music
+Added Sonic7
+Added Default
+Added SONIC.EXE
+Added snd_bgmV5
+Added .ogg
+Added snd_bgmV5.ogg
+Added snd_bgmTitle
+Added .mp3
+Added snd_bgmTitle.ogg
+Added snd_bgmSelect
+Added snd_bgmSelect.ogg
+Added snd_bgmHill
+Added snd_bgmHill.ogg
+Added snd_bgmHide
+Added snd_bgmHide.ogg
+Added snd_bgm_drowning
+Added snd_bgm_drowning.ogg
+Added snd_bgmYCR
+Added snd_bgmYCR.ogg
+Added snd_bgm_mindfuckery
+Added snd_bgm_mindfuckery.ogg
+Added snd_bgmRobotnik
+Added snd_bgmRobotnik.ogg
+Added snd_bgmGameOver
+Added snd_bgmGameOver.ogg
+Added snd_endgameMessage1
+Added snd_endgameMessage1.ogg
+Added sns_bgmHidden0
+Added sns_bgmHidden0.ogg
+Added snd_bgmHidden1
+Added snd_bgmHidden1.ogg
+Added snd_bgmHidden2
+Added snd_bgmHidden2.ogg
+Added snd_v5Static
+Added .wav
+Added snd_v5Static.wav
+Added snd_ringget
+Added snd_ringget.wav
+Added snd_bgmHillEnd
+Added snd_bgmHillEnd.wav
+Added snd_enterHiddenLevel
+Added snd_enterHiddenLevel.wav
+Added snd_chaseEnd
+Added snd_chaseEnd.wav
+Added snd_kefkaDemonic
+Added snd_kefkaDemonic.wav
+Added snd_sonicAppearKnux
+Added snd_sonicAppearKnux.wav
+Added snd_staticHillEnd
+Added snd_staticHillEnd.wav
+Added snd_sonicLunge
+Added snd_sonicLunge.wav
+Added snd_jump
+Added snd_jump.wav
+Added snd_StaticBleed
+Added snd_StaticBleed.wav
+Added sfx_kefka
+Added sfx_kefka.wav
+Added snd_sonicAppear
+Added snd_sonicAppear.wav
+Added snd_static
+Added snd_static.wav
+Added snd_msgAppear
+Added snd_msgAppear.wav
+Added snd_tailsDeath
+Added snd_tailsDeath.wav
+Added snd_knuxCry
+Added snd_knuxCry.wav
+Added snd_roun2
+Added snd_roun2.wav
+Added snd_knuxPunch
+Added snd_knuxPunch.wav
+Added snd_gore
+Added snd_gore.wav
+Added voice_flesh
+Added voice_flesh.wav
+Added voice_tooslow
+Added voice_tooslow.wav
+Added voice_souls
+Added voice_souls.wav
+Added voice_round2
+Added voice_round2.wav
+Added voice_foundyou
+Added voice_foundyou.wav
+Added voice_playwithme
+Added voice_playwithme.wav
+Added voice_eatheart
+Added voice_eatheart.wav
+Added snd_yourenext
+Added snd_yourenext.wav
+Added voice_diehands
+Added voice_diehands.wav
+Added snd_euphoriaVoice
+Added snd_euphoriaVoice.wav
+Added spr_hillBGMain
+Added spr_hillWater
+Added spr_hillWaterfallSmall
+Added spr_hillWaterfallMid
+Added spr_hillWaterfallLarge
+Added spr_hillClouds
+Added spr_hillTree
+Added spr_hillFlowers1
+Added spr_hillFlowersNorm
+Added spr_animalSquirrel
+Added spr_animalbunny
+Added spr_animalDuck
+Added spr_dogeText
+Added spr_doge
+Added spr_msgPlay
+Added spr_bloodSplatCentral
+Added spr_hideFGDecor
+Added spr_hideFire
+Added spr_hideFlameSmall
+Added spr_msgTooSlow
+Added spr_tailsJump
+Added spr_tailsJumpLeft
+Added spr_tailsLeft
+Added spr_tailsScaredLeft
+Added spr_tailsRight
+Added spr_tailsScaredRight
+Added spr_tailsIdleRight
+Added spr_tailsIdleLeft
+Added spr_tailsDeath
+Added spr_tailsCrying
+Added spr_tailsHorror
+Added spr_tailsStartCry
+Added spr_tailsHappy
+Added spr_tailsPuzzled
+Added spr_tailsPoke
+Added spr_sonicKillTails
+Added spr_sonicKillKnux
+Added spr_sonicFlashTails
+Added spr_sonicChaseTails
+Added spr_sonicKillAppearTails
+Added spr_sonicTree1
+Added spr_sonicTree2
+Added spr_sonicTree3
+Added spr_hillSonicEyesOpen
+Added spr_hillSonicEyesClosed
+Added spr_sonicSmirk1
+Added spr_sonicSmokeRight
+Added spr_sonicSmokeLeft
+Added spr_knuxPunchRight
+Added spr_knuxPunchLeft
+Added spr_knuxJump
+Added spr_knuxIdleLeft
+Added spr_knuxIdleRight
+Added spr_knuxRight
+Added spr_knuxLeft
+Added spr_knuxDeath
+Added spr_knuxFright
+Added spr_knuxGlitch
+Added res_knuxCry
+Added spr_bloodKnux
+Added spr_bloodPipe
+Added spr_ycrBloodStain
+Added spr_robotnikRight
+Added spr_robotnikLeft
+Added spr_robotnikIdleRight
+Added spr_robotnikIdleLeft
+Added spr_torchRed
+Added spr_torchBlue
+Added spr_torchBlack
+Added spr_iamgodtext
+Added spr_IAMGOD
+Added spr_STGEntry_ball
+Added spr_STGEntryText_Hill
+Added spr_STGEntryText_Hide
+Added spr_STGEntryText_YCR
+Added spr_STGEntryText_FFFFFF
+Added spr_selectStatic
+Added spr_selectCursor
+Added spr_STGEntryText_robotnik
+Added spr_gameOverText
+Added spr_msgSouls
+Added spr_foundYou
+Added spr_staticTrans
+Added spr_colHiddenEntry
+Added spr_staticMain
+Added spr_null
+Added spr_largeVBlock
+Added spr_hudHidden1
+Added spr_hudmain
+Added spr_knuxPunchIcon
+Added spr_hudV5
+Added spr_blockBig
+Added spr_playerCol
+Added spr_block
+Added spr_fadeBlack
+Added spr_hudTails
+Added spr_hudKnux
+Added spr_hudEgg
+Added spr_select3
+Added spr_select2
+Added spr_select1
+Added spr_Up
+Added spr_Down
+Added spr_Left
+Added spr_Right
+Added spr_Confirm
+Added spr_Back
+Added spr_negaRing
+Added spr_hiddenFloor1
+Added spr_youreNext
+Added spr_msgRules
+Added spr_hidden0Bridge1
+Added spr_hidden0LavaTop
+Added spr_hidden0lavamain
+Added spr_hidden0FloorBottom
+Added spr_hidden0EdgeRight
+Added spr_hidden0MainFloorTop
+Added spr_hidden0MainFloor
+Added spr_hidden0EdgeLeft
+Added spr_hidden0StairsDown
+Added spr_hidden0StairsUp
+Added spr_messageFires
+Added spr_hidden2Floor1
+Added spr_SonicJump
+Added spr_SonicRight
+Added spr_SonicLeft
+Added spr_SonicIdleRight
+Added spr_SonicIdleLeft
+Added spr_v5Endgame
+Added spr_screamFace1
+Added spr_screamFace2
+Added spr_screamFace3
+Added spr_v5Static
+Added spr_v5GorePole
+Added spr_v5BG
+Added spr_v5FaceSonic
+Added spr_v5Hanging
+Added spr_v5Bones
+Added spr_v5Black
+Added spr_fadeFX
+Added spr_endgameMessage
+Added spr_title666
+Added spr_titleSonicIdle
+Added spr_titleSonicSpawn
+Added spr_logoMain
+Added spr_logoFG
+Added spr_titleBG
+Added spr_titleWater
+Added spr_titleFrame
+Added spr_titleWaterBG
+Added spr_waterMG1
+Added spr_titleWaterFG
+Added bg_hillClouds
+Added bg_hide
+Added bg_YCR
+Added bg_YCRGlitch
+Added bg_robotnik1
+Added bg_robotnik2
+Added bg_robotnik3
+Added bg_hidden0
+Added bg_hidden1
+Added bg_gameOver
+Added tileset_hill
+Added tileset_hideFloor
+Added tileset_hideWall
+Added tileset_hideDecor
+Added tileset_ycrFloor
+Added tile_robotnikFloor
+Added tile_robotnikStairs
+Added tile_hidden2Floor1
+Added fnt_1
+Added @GungsuhChe
+Added fnt_message1
+Added @MingLiU
+Added timeline_tailsHill
+Added 
+Added obj_playerMain
+Added obj_tailsSpriteMask
+Added obj_sonicSpriteMask
+Added obj_knuxSpriteMask
+Added obj_robotnikSpriteMask
+Added obj_tailsJumpMask
+Added obj_sonicJumpMask
+Added obj_knuxJumpMask
+Added obj_negaRing
+Added obj_touchControl
+Added obj_selectCursor
+Added obj_selectStatic
+Added obj_select1
+Added obj_hudKnuxPunch
+Added obj_hudIcon
+Added obj_block
+Added obj_blockV
+Added obj_blockBig
+Added obj_hudMain
+Added obj_score_controller
+Added obj_rings_controller
+Added obj_countup_controller
+Added obj_static
+Added obj_staticTrans
+Added obj_fadeOut
+Added obj_fadeIn
+Added obj_gameOverText
+Added obj_startup
+Added obj_hillLoader
+Added obj_ycrLoader
+Added obj_robotnikLoading
+Added obj_STGEntryBall
+Added obj_STGEntryText_Hill
+Added obj_STGEntryText_Hide
+Added obj_STGEntryText_YCR
+Added obj_STGEntryText_FFFFFF
+Added obj_STGEntryText_robotnik
+Added obj_STGEntryTimer_Hill
+Added obj_STGEntryTimer_Hide
+Added obj_STGEntryTimer_YCR
+Added obj_STGEntryTimer_robotnik
+Added obj_STGEntryTimer_ffffff
+Added obj_STGEnter_stopper
+Added obj_title666
+Added obj_titleSonic
+Added obj_titleSonic2
+Added obj_titleFG
+Added obj_titleMain
+Added obj_titleBorder
+Added obj_hillMsgTimer
+Added obj_timerEnterSTG2
+Added obj_sonicTree
+Added obj_tailsDummy
+Added obj_staticIncrease
+Added obj_doge
+Added obj_dogeTrigger
+Added obj_hillSonicMain
+Added obj_hillBGMain
+Added obj_hillWater
+Added obj_hillWaterfallSmall
+Added obj_hillWaterfallMid
+Added obj_hillWaterfallLarge
+Added obj_hillFlowers1
+Added obj_hillTree
+Added obj_hillFlowersNorm
+Added obj_hillMusicStop
+Added obj_hillTailsEvent
+Added obj_hillBunny
+Added obj_hillBunnyBehind
+Added obj_hillDuck
+Added obj_hillSquirrel
+Added obj_timerStaticHill
+Added obj_msgPlay
+Added obj_tailsDieTimer
+Added obj_msgTooSlow
+Added obj_tailsDie
+Added obj_bloodSplatCentral
+Added obj_sonicKill
+Added obj_tailsCry
+Added obj_sonicChaseTails
+Added obj_hideFire
+Added obj_staticTransSmall
+Added obj_hideFGFlames
+Added obj_hideSonicAppear
+Added obj_sonicFlashTails
+Added obj_knuxGlitch
+Added obj_colHiddenEntry
+Added obj_msgSouls
+Added obj_knuxDieTimer
+Added obj_knuxBlood
+Added obj_knuxDeath
+Added obj_sonicLungeKnux
+Added obj_sonicAppearKnuxAni
+Added obj_sonicSmirk1
+Added obj_knuxCry
+Added obj_sonicSmokeLeft
+Added obj_sonicSmokeRight
+Added obj_knuxScared
+Added obj_bloodPipe
+Added obj_staticTrigger1
+Added obj_staticTrigger2
+Added obj_staticTrigger3
+Added obj_sonicAppearKnux
+Added obj_ycrTimer
+Added obj_ycrColliders
+Added obj_ycrBloodStain1
+Added obj_foundYou
+Added obj_hiddenEnterTimer1
+Added obj_hiddenEnterTimer2
+Added obj_messageEndgame1
+Added obj_robotnikLast
+Added obj_round2
+Added obj_IAMGODText
+Added obj_IAMGOD
+Added obj_torch
+Added obj_robotnikBGTrigger2
+Added obj_robotnikBGTrigger3
+Added obj_robotnikSonicTrigger
+Added obj_robotnikTriggerHidden2
+Added obj_hidden2Portal
+Added obj_hidden0EndCol
+Added obj_msgFires
+Added obj_hidden0FloorMain
+Added obj_hiddenStage0EdgeRight
+Added obj_hidden0FloorBottom
+Added obj_hidden0bridge1
+Added obj_hidden0EdgeLeft
+Added obj_hidden0StairsUp
+Added obj_hidden0StairsDown
+Added obj_hidden0LavaTop
+Added obj_hidden0LavaMain
+Added obj_hidden1EndTrigger
+Added obj_hiddenBGScaler
+Added obj_hiddenYoureNext
+Added obj_msgRules
+Added obj_hiddenFloor1
+Added obj_hidden2SonicLaugh
+Added obj_hidden2EndTrigger
+Added obj_hidden2PaletteHandler
+Added obj_hidden2Floor
+Added obj_v5Endgame
+Added obj_V5Static
+Added obj_v5ScreamFace1
+Added obj_v5ScreamFace2
+Added obj_v5ScreamFace3
+Added obj_v5SonicFace
+Added obj_v5ScreamTimer
+Added obj_v5GoreHang
+Added obj_v5Bones
+Added obj_V5GorePoles
+Added obj_v5Black
+Added obj_v5BG
+Added obj_v5Warper
+Added rm_startup
+Added rm_titleScreen
+Added rm_select1
+Added rm_select2
+Added rm_select3
+Added rm_gameOver
+Added rm_IAMGOD
+Added rm_stgHill
+Added rm_stgHide
+Added rm_stgYCR
+Added rm_stgRobotnik
+Added rm_stgHidden0
+Added rm_stgHidden1
+Added rm_stgHidden2
+Added rm_stgV5
+Added rm_playWithMe
+Added rm_youreTooSlow
+Added rm_Souls
+Added rm_round2
+Added rm_Rules
+Added rm_messageFires
+Added rm_hillLoading
+Added rm_enterHill
+Added rm_hillEnd1
+Added rm_enterHide
+Added rm_tailsDeath
+Added rm_ycrLoading
+Added rm_enterYCR
+Added rm_ycrEnd
+Added rm_robotnikLoading
+Added rm_enterRobotnik
+Added rm_enterHidden1
+Added rm_hiddenEnter1
+Added rm_hiddenEnter2
+Added gml_Script_startup
+Added gml_Script_createStatic
+Added gml_Object_obj_playerMain_Create_0
+Added gml_Object_obj_playerMain_Alarm_1
+Added gml_Object_obj_playerMain_Step_1
+Added gml_Object_obj_playerMain_Step_0
+Added gml_Object_obj_playerMain_Collision_128
+Added gml_Object_obj_playerMain_Collision_127
+Added gml_Object_obj_playerMain_Collision_126
+Added gml_Object_obj_playerMain_Collision_125
+Added gml_Object_obj_playerMain_Collision_123
+Added gml_Object_obj_playerMain_Collision_122
+Added gml_Object_obj_playerMain_Collision_104
+Added gml_Object_obj_playerMain_Collision_54
+Added gml_Object_obj_playerMain_Collision_17
+Added gml_Object_obj_playerMain_Collision_16
+Added gml_Object_obj_playerMain_Collision_15
+Added gml_Object_obj_playerMain_Keyboard_39
+Added gml_Object_obj_playerMain_Keyboard_37
+Added gml_Object_obj_playerMain_KeyPress_32
+Added gml_Object_obj_playerMain_KeyRelease_39
+Added gml_Object_obj_playerMain_KeyRelease_37
+Added gml_Object_obj_tailsSpriteMask_Create_0
+Added gml_Object_obj_tailsSpriteMask_Step_0
+Added gml_Object_obj_tailsSpriteMask_Draw_0
+Added gml_Object_obj_sonicSpriteMask_Create_0
+Added gml_Object_obj_sonicSpriteMask_Step_0
+Added gml_Object_obj_sonicSpriteMask_Draw_0
+Added gml_Object_obj_knuxSpriteMask_Create_0
+Added gml_Object_obj_knuxSpriteMask_Step_0
+Added gml_Object_obj_robotnikSpriteMask_Create_0
+Added gml_Object_obj_robotnikSpriteMask_Step_0
+Added gml_Object_obj_tailsJumpMask_Create_0
+Added gml_Object_obj_tailsJumpMask_Step_0
+Added gml_Object_obj_tailsJumpMask_Draw_0
+Added gml_Object_obj_sonicJumpMask_Create_0
+Added gml_Object_obj_sonicJumpMask_Step_0
+Added gml_Object_obj_knuxJumpMask_Create_0
+Added gml_Object_obj_knuxJumpMask_Step_0
+Added gml_Object_obj_negaRing_Create_0
+Added gml_Object_obj_negaRing_Destroy_0
+Added gml_Object_obj_negaRing_Alarm_0
+Added gml_Object_obj_negaRing_Collision_0
+Added gml_Object_obj_touchControl_Create_0
+Added gml_Object_obj_touchControl_Draw_64
+Added gml_Object_obj_selectCursor_Create_0
+Added gml_Object_obj_selectCursor_Alarm_1
+Added gml_Object_obj_selectCursor_Alarm_0
+Added gml_Object_obj_selectCursor_KeyPress_13
+Added gml_Object_obj_selectStatic_Create_0
+Added gml_Object_obj_hudKnuxPunch_Draw_0
+Added gml_Object_obj_hudIcon_Draw_0
+Added gml_Object_obj_hudMain_Create_0
+Added gml_Object_obj_hudMain_Alarm_0
+Added gml_Object_obj_hudMain_Draw_0
+Added gml_Object_obj_score_controller_Create_0
+Added gml_Object_obj_score_controller_Draw_0
+Added gml_Object_obj_rings_controller_Create_0
+Added gml_Object_obj_rings_controller_Draw_0
+Added gml_Object_obj_countup_controller_Create_0
+Added gml_Object_obj_countup_controller_Step_0
+Added gml_Object_obj_countup_controller_Other_5
+Added gml_Object_obj_countup_controller_Draw_0
+Added gml_Object_obj_static_Create_0
+Added gml_Object_obj_static_Alarm_0
+Added gml_Object_obj_static_Other_5
+Added gml_Object_obj_static_Draw_0
+Added gml_Object_obj_staticTrans_Create_0
+Added gml_Object_obj_staticTrans_Draw_0
+Added gml_Object_obj_fadeOut_Create_0
+Added gml_Object_obj_fadeOut_Draw_0
+Added gml_Object_obj_fadeIn_Create_0
+Added gml_Object_obj_fadeIn_Draw_0
+Added gml_Object_obj_gameOverText_Create_0
+Added gml_Object_obj_gameOverText_Alarm_0
+Added gml_Object_obj_startup_Create_0
+Added gml_Object_obj_startup_Alarm_0
+Added gml_Object_obj_hillLoader_Create_0
+Added gml_Object_obj_hillLoader_Alarm_0
+Added gml_Object_obj_ycrLoader_Create_0
+Added gml_Object_obj_ycrLoader_Alarm_0
+Added gml_Object_obj_robotnikLoading_Create_0
+Added gml_Object_obj_robotnikLoading_Alarm_0
+Added gml_Object_obj_STGEntryBall_Create_0
+Added gml_Object_obj_STGEntryBall_Alarm_0
+Added gml_Object_obj_STGEntryText_Hill_Create_0
+Added gml_Object_obj_STGEntryText_Hill_Alarm_0
+Added gml_Object_obj_STGEntryText_Hide_Create_0
+Added gml_Object_obj_STGEntryText_Hide_Alarm_0
+Added gml_Object_obj_STGEntryText_YCR_Create_0
+Added gml_Object_obj_STGEntryText_YCR_Alarm_0
+Added gml_Object_obj_STGEntryText_FFFFFF_Create_0
+Added gml_Object_obj_STGEntryText_FFFFFF_Alarm_0
+Added gml_Object_obj_STGEntryText_robotnik_Create_0
+Added gml_Object_obj_STGEntryText_robotnik_Alarm_0
+Added gml_Object_obj_STGEntryTimer_Hill_Create_0
+Added gml_Object_obj_STGEntryTimer_Hill_Alarm_0
+Added gml_Object_obj_STGEntryTimer_Hide_Create_0
+Added gml_Object_obj_STGEntryTimer_Hide_Alarm_0
+Added gml_Object_obj_STGEntryTimer_YCR_Create_0
+Added gml_Object_obj_STGEntryTimer_YCR_Alarm_0
+Added gml_Object_obj_STGEntryTimer_robotnik_Create_0
+Added gml_Object_obj_STGEntryTimer_robotnik_Alarm_0
+Added gml_Object_obj_STGEntryTimer_ffffff_Create_0
+Added gml_Object_obj_STGEntryTimer_ffffff_Alarm_0
+Added gml_Object_obj_title666_Create_0
+Added gml_Object_obj_title666_Alarm_0
+Added gml_Object_obj_titleSonic_Create_0
+Added gml_Object_obj_titleSonic_Alarm_1
+Added gml_Object_obj_titleSonic_Alarm_0
+Added gml_Object_obj_titleSonic_Step_0
+Added gml_Object_obj_titleSonic_Other_7
+Added gml_Object_obj_titleSonic2_Create_0
+Added gml_Object_obj_titleBorder_Create_0
+Added gml_Object_obj_titleBorder_Alarm_1
+Added gml_Object_obj_titleBorder_Alarm_0
+Added gml_Object_obj_hillMsgTimer_Create_0
+Added gml_Object_obj_hillMsgTimer_Alarm_0
+Added gml_Object_obj_timerEnterSTG2_Create_0
+Added gml_Object_obj_timerEnterSTG2_Alarm_0
+Added gml_Object_obj_sonicTree_Create_0
+Added gml_Object_obj_tailsDummy_Create_0
+Added gml_Object_obj_staticIncrease_Create_0
+Added gml_Object_obj_staticIncrease_Alarm_1
+Added gml_Object_obj_staticIncrease_Alarm_0
+Added gml_Object_obj_staticIncrease_Draw_0
+Added gml_Object_obj_doge_Alarm_0
+Added gml_Object_obj_doge_Collision_0
+Added gml_Object_obj_dogeTrigger_Destroy_0
+Added gml_Object_obj_dogeTrigger_Collision_0
+Added gml_Object_obj_hillWater_Create_0
+Added gml_Object_obj_hillWaterfallSmall_Create_0
+Added gml_Object_obj_hillWaterfallMid_Create_0
+Added gml_Object_obj_hillWaterfallLarge_Create_0
+Added gml_Object_obj_hillMusicStop_Destroy_0
+Added gml_Object_obj_hillMusicStop_Collision_0
+Added gml_Object_obj_hillTailsEvent_Collision_0
+Added gml_Object_obj_timerStaticHill_Create_0
+Added gml_Object_obj_timerStaticHill_Alarm_1
+Added gml_Object_obj_timerStaticHill_Alarm_0
+Added gml_Object_obj_msgPlay_Create_0
+Added gml_Object_obj_msgPlay_Destroy_0
+Added gml_Object_obj_msgPlay_Alarm_1
+Added gml_Object_obj_msgPlay_Alarm_0
+Added gml_Object_obj_tailsDieTimer_Create_0
+Added gml_Object_obj_tailsDieTimer_Alarm_0
+Added gml_Object_obj_msgTooSlow_Create_0
+Added gml_Object_obj_msgTooSlow_Alarm_1
+Added gml_Object_obj_msgTooSlow_Alarm_0
+Added gml_Object_obj_tailsDie_Create_0
+Added gml_Object_obj_tailsDie_Other_7
+Added gml_Object_obj_bloodSplatCentral_Create_0
+Added gml_Object_obj_bloodSplatCentral_Other_7
+Added gml_Object_obj_sonicKill_Create_0
+Added gml_Object_obj_sonicKill_Alarm_0
+Added gml_Object_obj_sonicKill_Other_7
+Added gml_Object_obj_tailsCry_Create_0
+Added gml_Object_obj_tailsCry_Alarm_0
+Added gml_Object_obj_tailsCry_Other_7
+Added gml_Object_obj_sonicChaseTails_Create_0
+Added gml_Object_obj_sonicChaseTails_Destroy_0
+Added gml_Object_obj_sonicChaseTails_Alarm_0
+Added gml_Object_obj_sonicChaseTails_Collision_0
+Added gml_Object_obj_hideFire_Create_0
+Added gml_Object_obj_staticTransSmall_Create_0
+Added gml_Object_obj_staticTransSmall_Draw_0
+Added gml_Object_obj_hideFGFlames_Create_0
+Added gml_Object_obj_hideFGFlames_Alarm_0
+Added gml_Object_obj_hideFGFlames_Other_7
+Added gml_Object_obj_hideSonicAppear_Collision_0
+Added gml_Object_obj_sonicFlashTails_Create_0
+Added gml_Object_obj_sonicFlashTails_Alarm_0
+Added gml_Object_obj_sonicFlashTails_Draw_0
+Added gml_Object_obj_knuxGlitch_Create_0
+Added gml_Object_obj_knuxGlitch_Alarm_5
+Added gml_Object_obj_knuxGlitch_Alarm_4
+Added gml_Object_obj_knuxGlitch_Alarm_3
+Added gml_Object_obj_knuxGlitch_Alarm_2
+Added gml_Object_obj_knuxGlitch_Alarm_1
+Added gml_Object_obj_knuxGlitch_Alarm_0
+Added gml_Object_obj_colHiddenEntry_Create_0
+Added gml_Object_obj_colHiddenEntry_Collision_0
+Added gml_Object_obj_msgSouls_Create_0
+Added gml_Object_obj_msgSouls_Alarm_1
+Added gml_Object_obj_msgSouls_Alarm_0
+Added gml_Object_obj_knuxDieTimer_Create_0
+Added gml_Object_obj_knuxDieTimer_Alarm_0
+Added gml_Object_obj_knuxBlood_Create_0
+Added gml_Object_obj_knuxBlood_Other_7
+Added gml_Object_obj_knuxDeath_Create_0
+Added gml_Object_obj_knuxDeath_Alarm_0
+Added gml_Object_obj_sonicAppearKnuxAni_Create_0
+Added gml_Object_obj_sonicSmirk1_Create_0
+Added gml_Object_obj_sonicSmirk1_Alarm_0
+Added gml_Object_obj_knuxCry_Create_0
+Added gml_Object_obj_sonicSmokeLeft_Create_0
+Added gml_Object_obj_sonicSmokeLeft_Destroy_0
+Added gml_Object_obj_sonicSmokeLeft_Collision_0
+Added gml_Object_obj_sonicSmokeRight_Create_0
+Added gml_Object_obj_sonicSmokeRight_Destroy_0
+Added gml_Object_obj_sonicSmokeRight_Collision_0
+Added gml_Object_obj_knuxScared_Create_0
+Added gml_Object_obj_knuxScared_Alarm_0
+Added gml_Object_obj_bloodPipe_Create_0
+Added gml_Object_obj_staticTrigger1_Destroy_0
+Added gml_Object_obj_staticTrigger1_Collision_0
+Added gml_Object_obj_staticTrigger2_Destroy_0
+Added gml_Object_obj_staticTrigger2_Collision_0
+Added gml_Object_obj_staticTrigger3_Destroy_0
+Added gml_Object_obj_staticTrigger3_Collision_0
+Added gml_Object_obj_sonicAppearKnux_Collision_0
+Added gml_Object_obj_ycrTimer_Create_0
+Added gml_Object_obj_ycrTimer_Alarm_1
+Added gml_Object_obj_ycrTimer_Alarm_0
+Added gml_Object_obj_foundYou_Create_0
+Added gml_Object_obj_foundYou_Alarm_1
+Added gml_Object_obj_foundYou_Alarm_0
+Added gml_Object_obj_hiddenEnterTimer1_Create_0
+Added gml_Object_obj_hiddenEnterTimer1_Alarm_0
+Added gml_Object_obj_hiddenEnterTimer2_Create_0
+Added gml_Object_obj_hiddenEnterTimer2_Alarm_0
+Added gml_Object_obj_messageEndgame1_Create_0
+Added gml_Object_obj_messageEndgame1_Alarm_0
+Added gml_Object_obj_round2_Create_0
+Added gml_Object_obj_round2_Alarm_1
+Added gml_Object_obj_round2_Alarm_0
+Added gml_Object_obj_round2_Draw_0
+Added gml_Object_obj_IAMGODText_Create_0
+Added gml_Object_obj_IAMGOD_Create_0
+Added gml_Object_obj_IAMGOD_Alarm_5
+Added gml_Object_obj_IAMGOD_Alarm_4
+Added gml_Object_obj_IAMGOD_Alarm_3
+Added gml_Object_obj_IAMGOD_Alarm_2
+Added gml_Object_obj_IAMGOD_Alarm_1
+Added gml_Object_obj_IAMGOD_Alarm_0
+Added gml_Object_obj_IAMGOD_Draw_0
+Added gml_Object_obj_torch_Create_0
+Added gml_Object_obj_robotnikBGTrigger2_Destroy_0
+Added gml_Object_obj_robotnikBGTrigger2_Collision_0
+Added gml_Object_obj_robotnikBGTrigger3_Destroy_0
+Added gml_Object_obj_robotnikBGTrigger3_Collision_0
+Added gml_Object_obj_robotnikSonicTrigger_Alarm_0
+Added gml_Object_obj_robotnikSonicTrigger_Collision_0
+Added gml_Object_obj_robotnikTriggerHidden2_Create_0
+Added gml_Object_obj_robotnikTriggerHidden2_Destroy_0
+Added gml_Object_obj_robotnikTriggerHidden2_Collision_0
+Added gml_Object_obj_hidden2Portal_Alarm_0
+Added gml_Object_obj_hidden2Portal_Collision_0
+Added gml_Object_obj_hidden0EndCol_Alarm_0
+Added gml_Object_obj_hidden0EndCol_Collision_0
+Added gml_Object_obj_msgFires_Create_0
+Added gml_Object_obj_msgFires_Alarm_2
+Added gml_Object_obj_msgFires_Alarm_1
+Added gml_Object_obj_hidden0FloorMain_Create_0
+Added gml_Object_obj_hidden0FloorMain_Draw_0
+Added gml_Object_obj_hiddenStage0EdgeRight_Create_0
+Added gml_Object_obj_hiddenStage0EdgeRight_Draw_0
+Added gml_Object_obj_hidden0FloorBottom_Create_0
+Added gml_Object_obj_hidden0FloorBottom_Draw_0
+Added gml_Object_obj_hidden0bridge1_Create_0
+Added gml_Object_obj_hidden0bridge1_Draw_0
+Added gml_Object_obj_hidden0EdgeLeft_Create_0
+Added gml_Object_obj_hidden0EdgeLeft_Draw_0
+Added gml_Object_obj_hidden0StairsUp_Create_0
+Added gml_Object_obj_hidden0StairsUp_Draw_0
+Added gml_Object_obj_hidden0StairsDown_Create_0
+Added gml_Object_obj_hidden0StairsDown_Draw_0
+Added gml_Object_obj_hidden0LavaTop_Create_0
+Added gml_Object_obj_hidden0LavaTop_Draw_0
+Added gml_Object_obj_hidden0LavaMain_Create_0
+Added gml_Object_obj_hidden0LavaMain_Draw_0
+Added gml_Object_obj_hidden1EndTrigger_Alarm_0
+Added gml_Object_obj_hidden1EndTrigger_Collision_0
+Added gml_Object_obj_hiddenBGScaler_Step_0
+Added gml_Object_obj_hiddenBGScaler_Draw_0
+Added gml_Object_obj_msgRules_Create_0
+Added gml_Object_obj_msgRules_Alarm_1
+Added gml_Object_obj_msgRules_Alarm_0
+Added gml_Object_obj_hiddenFloor1_Create_0
+Added gml_Object_obj_hidden2SonicLaugh_Destroy_0
+Added gml_Object_obj_hidden2SonicLaugh_Collision_0
+Added gml_Object_obj_hidden2EndTrigger_Alarm_0
+Added gml_Object_obj_hidden2EndTrigger_Collision_0
+Added gml_Object_obj_hidden2PaletteHandler_Step_0
+Added gml_Object_obj_hidden2PaletteHandler_Draw_0
+Added gml_Object_obj_v5Endgame_Draw_0
+Added gml_Object_obj_V5Static_Create_0
+Added gml_Object_obj_V5Static_Destroy_0
+Added gml_Object_obj_V5Static_Alarm_0
+Added gml_Object_obj_V5Static_Draw_0
+Added gml_Object_obj_v5ScreamFace1_Create_0
+Added gml_Object_obj_v5ScreamFace1_Step_0
+Added gml_Object_obj_v5ScreamFace1_Draw_0
+Added gml_Object_obj_v5ScreamFace2_Create_0
+Added gml_Object_obj_v5ScreamFace2_Step_0
+Added gml_Object_obj_v5ScreamFace2_Draw_0
+Added gml_Object_obj_v5ScreamFace3_Create_0
+Added gml_Object_obj_v5ScreamFace3_Step_0
+Added gml_Object_obj_v5ScreamFace3_Draw_0
+Added gml_Object_obj_v5SonicFace_Create_0
+Added gml_Object_obj_v5SonicFace_Alarm_1
+Added gml_Object_obj_v5SonicFace_Alarm_0
+Added gml_Object_obj_v5SonicFace_Step_0
+Added gml_Object_obj_v5SonicFace_Draw_0
+Added gml_Object_obj_v5ScreamTimer_Create_0
+Added gml_Object_obj_v5ScreamTimer_Alarm_9
+Added gml_Object_obj_v5ScreamTimer_Alarm_8
+Added gml_Object_obj_v5ScreamTimer_Alarm_7
+Added gml_Object_obj_v5ScreamTimer_Alarm_6
+Added gml_Object_obj_v5ScreamTimer_Alarm_5
+Added gml_Object_obj_v5ScreamTimer_Alarm_4
+Added gml_Object_obj_v5ScreamTimer_Alarm_3
+Added gml_Object_obj_v5ScreamTimer_Alarm_2
+Added gml_Object_obj_v5ScreamTimer_Alarm_1
+Added gml_Object_obj_v5ScreamTimer_Alarm_0
+Added gml_Object_obj_v5ScreamTimer_Draw_0
+Added gml_Object_obj_v5Black_Draw_0
+Added gml_Object_obj_v5BG_Draw_0
+Added gml_Object_obj_v5Warper_Collision_0
+Added Timeline_timeline_tailsHill_0
+Added Timeline_timeline_tailsHill_1
+Added gml_Room_rm_titleScreen_Create
+Added gml_Room_rm_select1_Create
+Added gml_Room_rm_select2_Create
+Added gml_Room_rm_select3_Create
+Added gml_Room_rm_gameOver_Create
+Added gml_Room_rm_IAMGOD_Create
+Added gml_Room_rm_stgHill_Create
+Added gml_Room_rm_stgHide_Create
+Added gml_Room_rm_stgYCR_Create
+Added gml_Room_rm_stgRobotnik_Create
+Added gml_Room_rm_stgHidden0_Create
+Added gml_Room_rm_stgHidden1_Create
+Added gml_Room_rm_stgHidden2_Create
+Added gml_Room_rm_stgV5_Create
+Added gml_Room_rm_playWithMe_Create
+Added gml_Room_rm_youreTooSlow_Create
+Added gml_Room_rm_Souls_Create
+Added gml_Room_rm_Rules_Create
+Added gml_Room_rm_messageFires_Create
+Added gml_Room_rm_enterHill_Create
+Added gml_Room_rm_enterHide_Create
+Added gml_Room_rm_enterYCR_Create
+Added gml_Room_rm_enterRobotnik_Create
+Added gml_Room_rm_enterHidden1_Create
+Writing all strings to disk
+Dumping "Texture 0"
+Dumping "Texture 1"
+Dumping "Texture 2"
+Dumping "Texture 3"
+Dumping "Texture 4"
+Dumping "Texture 5"
+Dumping "Texture 6"
+Dumping "Texture 7"
+Dumping "Texture 8"
+Dumping "Texture 9"
+Dumping "Texture 10"
+Fetching sprite textures...
+Exporting sprite textures...
+Dumping "PageItem 375"
+Dumping "PageItem 333"
+Dumping "PageItem 332"
+Dumping "PageItem 331"
+Dumping "PageItem 330"
+Dumping "PageItem 329"
+Dumping "PageItem 328"
+Dumping "PageItem 327"
+Dumping "PageItem 326"
+Dumping "PageItem 325"
+Dumping "PageItem 324"
+Dumping "PageItem 270"
+Dumping "PageItem 269"
+Dumping "PageItem 268"
+Dumping "PageItem 267"
+Dumping "PageItem 266"
+Dumping "PageItem 265"
+Dumping "PageItem 264"
+Dumping "PageItem 263"
+Dumping "PageItem 262"
+Dumping "PageItem 261"
+Dumping "PageItem 260"
+Dumping "PageItem 259"
+Dumping "PageItem 258"
+Dumping "PageItem 257"
+Dumping "PageItem 256"
+Dumping "PageItem 0"
+Dumping "PageItem 55"
+Dumping "PageItem 54"
+Dumping "PageItem 53"
+Dumping "PageItem 52"
+Dumping "PageItem 51"
+Dumping "PageItem 50"
+Dumping "PageItem 49"
+Dumping "PageItem 48"
+Dumping "PageItem 47"
+Dumping "PageItem 46"
+Dumping "PageItem 45"
+Dumping "PageItem 44"
+Dumping "PageItem 43"
+Dumping "PageItem 42"
+Dumping "PageItem 41"
+Dumping "PageItem 40"
+Dumping "PageItem 39"
+Dumping "PageItem 38"
+Dumping "PageItem 37"
+Dumping "PageItem 36"
+Dumping "PageItem 35"
+Dumping "PageItem 34"
+Dumping "PageItem 33"
+Dumping "PageItem 32"
+Dumping "PageItem 31"
+Dumping "PageItem 30"
+Dumping "PageItem 29"
+Dumping "PageItem 28"
+Dumping "PageItem 27"
+Dumping "PageItem 26"
+Dumping "PageItem 25"
+Dumping "PageItem 24"
+Dumping "PageItem 23"
+Dumping "PageItem 22"
+Dumping "PageItem 21"
+Dumping "PageItem 20"
+Dumping "PageItem 19"
+Dumping "PageItem 18"
+Dumping "PageItem 17"
+Dumping "PageItem 16"
+Dumping "PageItem 15"
+Dumping "PageItem 14"
+Dumping "PageItem 13"
+Dumping "PageItem 12"
+Dumping "PageItem 11"
+Dumping "PageItem 10"
+Dumping "PageItem 9"
+Dumping "PageItem 8"
+Dumping "PageItem 7"
+Dumping "PageItem 6"
+Dumping "PageItem 5"
+Dumping "PageItem 4"
+Dumping "PageItem 3"
+Dumping "PageItem 2"
+Dumping "PageItem 1"
+Dumping "PageItem 93"
+Dumping "PageItem 92"
+Dumping "PageItem 91"
+Dumping "PageItem 90"
+Dumping "PageItem 89"
+Dumping "PageItem 88"
+Dumping "PageItem 87"
+Dumping "PageItem 86"
+Dumping "PageItem 85"
+Dumping "PageItem 84"
+Dumping "PageItem 83"
+Dumping "PageItem 82"
+Dumping "PageItem 81"
+Dumping "PageItem 80"
+Dumping "PageItem 79"
+Dumping "PageItem 78"
+Dumping "PageItem 77"
+Dumping "PageItem 76"
+Dumping "PageItem 75"
+Dumping "PageItem 74"
+Dumping "PageItem 73"
+Dumping "PageItem 72"
+Dumping "PageItem 71"
+Dumping "PageItem 70"
+Dumping "PageItem 69"
+Dumping "PageItem 68"
+Dumping "PageItem 67"
+Dumping "PageItem 66"
+Dumping "PageItem 65"
+Dumping "PageItem 64"
+Dumping "PageItem 63"
+Dumping "PageItem 62"
+Dumping "PageItem 240"
+Dumping "PageItem 239"
+Dumping "PageItem 238"
+Dumping "PageItem 237"
+Dumping "PageItem 245"
+Dumping "PageItem 244"
+Dumping "PageItem 243"
+Dumping "PageItem 242"
+Dumping "PageItem 241"
+Dumping "PageItem 413"
+Dumping "PageItem 412"
+Dumping "PageItem 411"
+Dumping "PageItem 410"
+Dumping "PageItem 409"
+Dumping "PageItem 408"
+Dumping "PageItem 407"
+Dumping "PageItem 406"
+Dumping "PageItem 405"
+Dumping "PageItem 404"
+Dumping "PageItem 403"
+Dumping "PageItem 402"
+Dumping "PageItem 401"
+Dumping "PageItem 400"
+Dumping "PageItem 399"
+Dumping "PageItem 398"
+Dumping "PageItem 374"
+Dumping "PageItem 367"
+Dumping "PageItem 373"
+Dumping "PageItem 372"
+Dumping "PageItem 371"
+Dumping "PageItem 370"
+Dumping "PageItem 369"
+Dumping "PageItem 368"
+Dumping "PageItem 366"
+Dumping "PageItem 365"
+Dumping "PageItem 364"
+Dumping "PageItem 363"
+Dumping "PageItem 362"
+Dumping "PageItem 361"
+Dumping "PageItem 360"
+Dumping "PageItem 359"
+Dumping "PageItem 358"
+Dumping "PageItem 357"
+Dumping "PageItem 356"
+Dumping "PageItem 355"
+Dumping "PageItem 354"
+Dumping "PageItem 353"
+Dumping "PageItem 352"
+Dumping "PageItem 351"
+Dumping "PageItem 350"
+Dumping "PageItem 349"
+Dumping "PageItem 348"
+Dumping "PageItem 347"
+Dumping "PageItem 346"
+Dumping "PageItem 345"
+Dumping "PageItem 344"
+Dumping "PageItem 343"
+Dumping "PageItem 342"
+Dumping "PageItem 341"
+Dumping "PageItem 340"
+Dumping "PageItem 339"
+Dumping "PageItem 338"
+Dumping "PageItem 337"
+Dumping "PageItem 336"
+Dumping "PageItem 335"
+Dumping "PageItem 334"
+Dumping "PageItem 278"
+Dumping "PageItem 277"
+Dumping "PageItem 276"
+Dumping "PageItem 165"
+Dumping "PageItem 164"
+Dumping "PageItem 163"
+Dumping "PageItem 162"
+Dumping "PageItem 161"
+Dumping "PageItem 160"
+Dumping "PageItem 159"
+Dumping "PageItem 158"
+Dumping "PageItem 155"
+Dumping "PageItem 154"
+Dumping "PageItem 153"
+Dumping "PageItem 152"
+Dumping "PageItem 151"
+Dumping "PageItem 150"
+Dumping "PageItem 149"
+Dumping "PageItem 141"
+Dumping "PageItem 139"
+Dumping "PageItem 137"
+Dumping "PageItem 136"
+Dumping "PageItem 135"
+Dumping "PageItem 132"
+Dumping "PageItem 102"
+Dumping "PageItem 61"
+Dumping "PageItem 60"
+Dumping "PageItem 59"
+Dumping "PageItem 58"
+Dumping "PageItem 57"
+Dumping "PageItem 56"
+Dumping "PageItem 438"
+Dumping "PageItem 437"
+Dumping "PageItem 432"
+Dumping "PageItem 431"
+Dumping "PageItem 430"
+Dumping "PageItem 429"
+Dumping "PageItem 428"
+Dumping "PageItem 427"
+Dumping "PageItem 426"
+Dumping "PageItem 425"
+Dumping "PageItem 424"
+Dumping "PageItem 423"
+Dumping "PageItem 422"
+Dumping "PageItem 421"
+Dumping "PageItem 420"
+Dumping "PageItem 419"
+Dumping "PageItem 418"
+Dumping "PageItem 417"
+Dumping "PageItem 416"
+Dumping "PageItem 415"
+Dumping "PageItem 414"
+Dumping "PageItem 397"
+Dumping "PageItem 392"
+Dumping "PageItem 391"
+Dumping "PageItem 388"
+Dumping "PageItem 387"
+Dumping "PageItem 384"
+Dumping "PageItem 383"
+Dumping "PageItem 380"
+Dumping "PageItem 379"
+Dumping "PageItem 323"
+Dumping "PageItem 322"
+Dumping "PageItem 321"
+Dumping "PageItem 320"
+Dumping "PageItem 319"
+Dumping "PageItem 318"
+Dumping "PageItem 311"
+Dumping "PageItem 310"
+Dumping "PageItem 309"
+Dumping "PageItem 308"
+Dumping "PageItem 307"
+Dumping "PageItem 306"
+Dumping "PageItem 305"
+Dumping "PageItem 304"
+Dumping "PageItem 302"
+Dumping "PageItem 299"
+Dumping "PageItem 298"
+Dumping "PageItem 297"
+Dumping "PageItem 296"
+Dumping "PageItem 295"
+Dumping "PageItem 294"
+Dumping "PageItem 293"
+Dumping "PageItem 292"
+Dumping "PageItem 291"
+Dumping "PageItem 290"
+Dumping "PageItem 289"
+Dumping "PageItem 287"
+Dumping "PageItem 286"
+Dumping "PageItem 285"
+Dumping "PageItem 284"
+Dumping "PageItem 283"
+Dumping "PageItem 282"
+Dumping "PageItem 281"
+Dumping "PageItem 280"
+Dumping "PageItem 279"
+Dumping "PageItem 275"
+Dumping "PageItem 274"
+Dumping "PageItem 273"
+Dumping "PageItem 272"
+Dumping "PageItem 271"
+Dumping "PageItem 253"
+Dumping "PageItem 252"
+Dumping "PageItem 251"
+Dumping "PageItem 250"
+Dumping "PageItem 249"
+Dumping "PageItem 248"
+Dumping "PageItem 247"
+Dumping "PageItem 246"
+Dumping "PageItem 214"
+Dumping "PageItem 213"
+Dumping "PageItem 193"
+Dumping "PageItem 192"
+Dumping "PageItem 191"
+Dumping "PageItem 187"
+Dumping "PageItem 186"
+Dumping "PageItem 185"
+Dumping "PageItem 182"
+Dumping "PageItem 157"
+Dumping "PageItem 156"
+Dumping "PageItem 148"
+Dumping "PageItem 147"
+Dumping "PageItem 146"
+Dumping "PageItem 145"
+Dumping "PageItem 144"
+Dumping "PageItem 143"
+Dumping "PageItem 142"
+Dumping "PageItem 140"
+Dumping "PageItem 138"
+Dumping "PageItem 134"
+Dumping "PageItem 133"
+Dumping "PageItem 131"
+Dumping "PageItem 130"
+Dumping "PageItem 129"
+Dumping "PageItem 128"
+Dumping "PageItem 127"
+Dumping "PageItem 126"
+Dumping "PageItem 125"
+Dumping "PageItem 124"
+Dumping "PageItem 123"
+Dumping "PageItem 122"
+Dumping "PageItem 121"
+Dumping "PageItem 120"
+Dumping "PageItem 119"
+Dumping "PageItem 118"
+Dumping "PageItem 117"
+Dumping "PageItem 116"
+Dumping "PageItem 115"
+Dumping "PageItem 114"
+Dumping "PageItem 113"
+Dumping "PageItem 112"
+Dumping "PageItem 111"
+Dumping "PageItem 110"
+Dumping "PageItem 109"
+Dumping "PageItem 108"
+Dumping "PageItem 107"
+Dumping "PageItem 106"
+Dumping "PageItem 105"
+Dumping "PageItem 104"
+Dumping "PageItem 103"
+Dumping "PageItem 101"
+Dumping "PageItem 100"
+Dumping "PageItem 99"
+Dumping "PageItem 98"
+Dumping "PageItem 97"
+Dumping "PageItem 96"
+Dumping "PageItem 95"
+Dumping "PageItem 94"
+Dumping "PageItem 440"
+Dumping "PageItem 439"
+Dumping "PageItem 436"
+Dumping "PageItem 435"
+Dumping "PageItem 434"
+Dumping "PageItem 433"
+Dumping "PageItem 396"
+Dumping "PageItem 395"
+Dumping "PageItem 394"
+Dumping "PageItem 393"
+Dumping "PageItem 390"
+Dumping "PageItem 389"
+Dumping "PageItem 386"
+Dumping "PageItem 385"
+Dumping "PageItem 382"
+Dumping "PageItem 381"
+Dumping "PageItem 378"
+Dumping "PageItem 377"
+Dumping "PageItem 376"
+Dumping "PageItem 317"
+Dumping "PageItem 316"
+Dumping "PageItem 315"
+Dumping "PageItem 314"
+Dumping "PageItem 313"
+Dumping "PageItem 312"
+Dumping "PageItem 303"
+Dumping "PageItem 301"
+Dumping "PageItem 300"
+Dumping "PageItem 288"
+Dumping "PageItem 255"
+Dumping "PageItem 254"
+Dumping "PageItem 236"
+Dumping "PageItem 235"
+Dumping "PageItem 234"
+Dumping "PageItem 233"
+Dumping "PageItem 232"
+Dumping "PageItem 231"
+Dumping "PageItem 230"
+Dumping "PageItem 229"
+Dumping "PageItem 228"
+Dumping "PageItem 227"
+Dumping "PageItem 226"
+Dumping "PageItem 225"
+Dumping "PageItem 224"
+Dumping "PageItem 223"
+Dumping "PageItem 222"
+Dumping "PageItem 221"
+Dumping "PageItem 220"
+Dumping "PageItem 219"
+Dumping "PageItem 218"
+Dumping "PageItem 217"
+Dumping "PageItem 216"
+Dumping "PageItem 215"
+Dumping "PageItem 212"
+Dumping "PageItem 211"
+Dumping "PageItem 210"
+Dumping "PageItem 209"
+Dumping "PageItem 208"
+Dumping "PageItem 207"
+Dumping "PageItem 206"
+Dumping "PageItem 205"
+Dumping "PageItem 204"
+Dumping "PageItem 203"
+Dumping "PageItem 202"
+Dumping "PageItem 201"
+Dumping "PageItem 200"
+Dumping "PageItem 199"
+Dumping "PageItem 198"
+Dumping "PageItem 197"
+Dumping "PageItem 196"
+Dumping "PageItem 195"
+Dumping "PageItem 194"
+Dumping "PageItem 190"
+Dumping "PageItem 189"
+Dumping "PageItem 188"
+Dumping "PageItem 184"
+Dumping "PageItem 183"
+Dumping "PageItem 181"
+Dumping "PageItem 180"
+Dumping "PageItem 179"
+Dumping "PageItem 178"
+Dumping "PageItem 177"
+Dumping "PageItem 176"
+Dumping "PageItem 175"
+Dumping "PageItem 174"
+Dumping "PageItem 173"
+Dumping "PageItem 172"
+Dumping "PageItem 171"
+Dumping "PageItem 170"
+Dumping "PageItem 169"
+Dumping "PageItem 168"
+Dumping "PageItem 167"
+Dumping "PageItem 166"

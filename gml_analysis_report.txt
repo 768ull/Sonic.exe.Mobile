@@ -1,0 +1,1246 @@
+SONIC.EXE / data.win - ANALISE DE CODIGO E RECURSOS
+
+Entradas GML exportadas: 345
+Falhas de decompilacao identificadas: 0
+Imagens de sprites exportadas: 441
+Paginas de textura exportadas: 11
+Arquivos de audio exportados: 31
+
+ARQUIVOS GML COM FALHA
+
+ENTRADAS GML IMPORTANTES
+
+==============================================================================
+gml_Object_obj_hudKnuxPunch_Draw_0.gml
+==============================================================================
+draw_sprite(sprite_index, image_index, view_xview[0] + 523, view_yview[0] + 403);
+
+
+==============================================================================
+gml_Object_obj_knuxJumpMask_Create_0.gml
+==============================================================================
+action_sprite_set(50, 0, 0.25);
+
+
+==============================================================================
+gml_Object_obj_knuxJumpMask_Step_0.gml
+==============================================================================
+x = obj_playerMain.x;
+y = obj_playerMain.y;
+
+
+==============================================================================
+gml_Object_obj_knuxSpriteMask_Create_0.gml
+==============================================================================
+action_sprite_set(52, 0, 0.15);
+
+
+==============================================================================
+gml_Object_obj_knuxSpriteMask_Step_0.gml
+==============================================================================
+x = obj_playerMain.x;
+y = obj_playerMain.y;
+if (keyboard_check(vk_left))
+{
+    sprite_index = spr_knuxLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left))
+{
+    sprite_index = spr_knuxIdleLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check(ord("X")))
+{
+    if (sprite_index == spr_knuxIdleLeft)
+    {
+        audio_play_sound(snd_knuxPunch, 10, false);
+        sprite_index = spr_knuxPunchLeft;
+        image_speed = 0.25;
+    }
+    else if (sprite_index == spr_knuxIdleRight)
+    {
+        audio_play_sound(snd_knuxPunch, 10, false);
+        sprite_index = spr_knuxPunchRight;
+        image_speed = 0.25;
+    }
+}
+if (keyboard_check(vk_right))
+{
+    sprite_index = spr_knuxRight;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_right))
+{
+    sprite_index = spr_knuxIdleRight;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_knuxLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_knuxRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "right" && keyboard_check(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_knuxRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "left" && keyboard_check(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_knuxLeft;
+    image_speed = 0.15;
+}
+if (sprite_index == spr_knuxPunchLeft && image_index >= 6)
+{
+    sprite_index = spr_knuxIdleLeft;
+    image_speed = 0.15;
+}
+if (sprite_index == spr_knuxPunchRight && image_index >= 6)
+{
+    sprite_index = spr_knuxIdleRight;
+    image_speed = 0.15;
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Alarm_1.gml
+==============================================================================
+if (global.character == "tails")
+{
+    obj_tailsJumpMask.visible = false;
+    obj_tailsSpriteMask.visible = true;
+}
+else if (global.character == "knux")
+{
+    obj_knuxJumpMask.visible = false;
+    obj_knuxSpriteMask.visible = true;
+}
+else if (global.character == "sonic")
+{
+    obj_sonicJumpMask.visible = false;
+    obj_sonicSpriteMask.visible = true;
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_104.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_122.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_123.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_125.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_126.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_127.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_128.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_15.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_16.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_17.gml
+==============================================================================
+vspeed = 0;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Collision_54.gml
+==============================================================================
+global.tailsHiddenClear = 1;
+
+
+==============================================================================
+gml_Object_obj_playerMain_Create_0.gml
+==============================================================================
+var_speed = 1;
+var_maxspeed = 7;
+var_jumpheight = 12;
+var_move = 0;
+var_gravity = 0.5;
+var_direction = "stopped";
+canJump = 1;
+if (global.character == "tails")
+{
+    instance_create(x, y, obj_tailsSpriteMask);
+    instance_create(x, y, obj_tailsJumpMask);
+}
+else if (global.character == "knux")
+{
+    instance_create(x, y, obj_knuxSpriteMask);
+    instance_create(x, y, obj_knuxJumpMask);
+}
+else if (global.character == "robotnik")
+{
+    instance_create(x, y, obj_robotnikSpriteMask);
+}
+else if (global.character == "sonic")
+{
+    canJump = 0;
+    instance_create(x, y, obj_sonicSpriteMask);
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_KeyPress_32.gml
+==============================================================================
+if (canJump == 1)
+{
+    if (!(global.character == "robotnik"))
+    {
+        if (!place_free(x, y + 1) && place_free(x, y - 1))
+        {
+            if (global.character == "tails")
+            {
+                obj_tailsJumpMask.visible = true;
+                obj_tailsSpriteMask.visible = false;
+                vspeed -= var_jumpheight;
+                audio_play_sound(snd_jump, 10, false);
+            }
+            if (global.character == "knux")
+            {
+                obj_knuxJumpMask.visible = true;
+                obj_knuxSpriteMask.visible = false;
+                vspeed -= var_jumpheight;
+                audio_play_sound(snd_jump, 10, false);
+            }
+            alarm[1] = 50;
+        }
+    }
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_KeyRelease_37.gml
+==============================================================================
+if (hspeed <= -(var_speed * 2))
+{
+    hspeed += (var_speed * 2);
+}
+if (!hspeed <= -(var_speed * 2) && hspeed <= -var_speed)
+{
+    hspeed += var_speed;
+    var_direction = "stopped";
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_KeyRelease_39.gml
+==============================================================================
+if (hspeed >= (var_speed * 2))
+{
+    hspeed -= (var_speed * 2);
+}
+if (!hspeed >= (var_speed * 2) && hspeed >= var_speed)
+{
+    hspeed -= var_speed;
+    var_direction = "stopped";
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Keyboard_37.gml
+==============================================================================
+if (place_free(x - hspeed - var_speed, y) && hspeed > -var_maxspeed)
+{
+    hspeed -= var_speed;
+    var_direction = "left";
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Keyboard_39.gml
+==============================================================================
+if (place_free(x + hspeed + var_speed, y) && hspeed < var_maxspeed)
+{
+    hspeed += var_speed;
+    var_direction = "right";
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Step_0.gml
+==============================================================================
+if (place_free(x, y + 1))
+{
+    gravity = var_gravity;
+}
+else
+{
+    gravity = 0;
+}
+if (hspeed >= var_speed && var_move == 0)
+{
+    hspeed -= var_speed;
+}
+if (hspeed <= -var_speed && var_move == 0)
+{
+    hspeed += var_speed;
+}
+if (keyboard_check(vk_left) || keyboard_check(vk_right))
+{
+    var_move = 1;
+}
+else
+{
+    var_move = 0;
+}
+
+
+==============================================================================
+gml_Object_obj_playerMain_Step_1.gml
+==============================================================================
+if (!place_free(x + hspeed, y))
+{
+    hspeed = 0;
+}
+if (!place_free(x - hspeed, y))
+{
+    hspeed = 0;
+}
+
+
+==============================================================================
+gml_Object_obj_robotnikSpriteMask_Create_0.gml
+==============================================================================
+action_sprite_set(64, 0, 0.15);
+
+
+==============================================================================
+gml_Object_obj_robotnikSpriteMask_Step_0.gml
+==============================================================================
+x = obj_playerMain.x;
+y = obj_playerMain.y;
+if (keyboard_check(vk_left))
+{
+    sprite_index = spr_robotnikLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left))
+{
+    sprite_index = spr_robotnikIdleLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check(vk_right))
+{
+    sprite_index = spr_robotnikRight;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_right))
+{
+    sprite_index = spr_robotnikIdleRight;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_robotnikLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_robotnikRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "right" && keyboard_check(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_robotnikRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "left" && keyboard_check(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_robotnikLeft;
+    image_speed = 0.15;
+}
+
+
+==============================================================================
+gml_Object_obj_selectCursor_Alarm_0.gml
+==============================================================================
+action_sound(25, 0);
+action_set_alarm(110, 1);
+
+
+==============================================================================
+gml_Object_obj_selectCursor_Alarm_1.gml
+==============================================================================
+if (room == rm_select1)
+{
+    room_goto(rm_hillLoading);
+}
+else if (room == rm_select2)
+{
+    room_goto(rm_ycrLoading);
+}
+else if (room == rm_select3)
+{
+    room_goto(rm_robotnikLoading);
+}
+
+
+==============================================================================
+gml_Object_obj_selectCursor_Create_0.gml
+==============================================================================
+image_speed = 0.3;
+
+
+==============================================================================
+gml_Object_obj_selectCursor_KeyPress_13.gml
+==============================================================================
+background_hspeed[0] = 0;
+audio_stop_music();
+with (obj_selectCursor)
+{
+    action_sprite_set(77, 0, 0);
+}
+with (obj_selectStatic)
+{
+    action_sprite_set(76, 0, 0);
+}
+action_set_alarm(120, 0);
+
+
+==============================================================================
+gml_Object_obj_tailsJumpMask_Create_0.gml
+==============================================================================
+action_sprite_set(20, 0, 0.25);
+
+
+==============================================================================
+gml_Object_obj_tailsJumpMask_Draw_0.gml
+==============================================================================
+if (room == rm_stgHidden0)
+{
+    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, c_black, 1);
+}
+else
+{
+    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, c_white, 1);
+}
+
+
+==============================================================================
+gml_Object_obj_tailsJumpMask_Step_0.gml
+==============================================================================
+x = obj_playerMain.x;
+y = obj_playerMain.y;
+if (keyboard_check_pressed(vk_right))
+{
+    sprite_index = spr_tailsJump;
+    image_speed = 0.25;
+}
+else if (keyboard_check_pressed(vk_left))
+{
+    sprite_index = spr_tailsJumpLeft;
+    image_speed = 0.25;
+}
+if (obj_tailsSpriteMask.sprite_index == spr_tailsIdleRight)
+{
+    sprite_index = spr_tailsJump;
+    image_speed = 0.25;
+}
+else if (obj_tailsSpriteMask.sprite_index == spr_tailsIdleLeft)
+{
+    sprite_index = spr_tailsJumpLeft;
+    image_speed = 0.25;
+}
+
+
+==============================================================================
+gml_Object_obj_tailsSpriteMask_Create_0.gml
+==============================================================================
+hideandseek = 0;
+action_sprite_set(26, 0, 0.15);
+
+
+==============================================================================
+gml_Object_obj_tailsSpriteMask_Draw_0.gml
+==============================================================================
+if (room == rm_stgHidden0)
+{
+    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, c_black, 1);
+}
+else
+{
+    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, c_white, 1);
+}
+
+
+==============================================================================
+gml_Object_obj_tailsSpriteMask_Step_0.gml
+==============================================================================
+x = obj_playerMain.x;
+y = obj_playerMain.y;
+if (keyboard_check(vk_left))
+{
+    sprite_index = spr_tailsLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left))
+{
+    if (hideandseek == 0)
+    {
+        sprite_index = spr_tailsIdleLeft;
+        image_speed = 0.15;
+    }
+    else
+    {
+        sprite_index = spr_tailsScaredRight;
+        image_speed = 0.2;
+    }
+}
+if (keyboard_check(vk_right))
+{
+    sprite_index = spr_tailsRight;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_right))
+{
+    if (hideandseek == 0)
+    {
+        sprite_index = spr_tailsIdleRight;
+        image_speed = 0.15;
+    }
+    else
+    {
+        sprite_index = spr_tailsScaredRight;
+        image_speed = 0.2;
+    }
+}
+if (keyboard_check_released(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_tailsLeft;
+    image_speed = 0.15;
+}
+if (keyboard_check_released(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_tailsRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "right" && keyboard_check(vk_right) && keyboard_check(vk_left))
+{
+    sprite_index = spr_tailsRight;
+    image_speed = 0.15;
+}
+if (obj_playerMain.var_direction == "left" && keyboard_check(vk_left) && keyboard_check(vk_right))
+{
+    sprite_index = spr_tailsLeft;
+    image_speed = 0.15;
+}
+
+
+==============================================================================
+gml_Object_obj_touchControl_Create_0.gml
+==============================================================================
+gui_width = 640;
+gui_height = 480;
+
+
+==============================================================================
+gml_Object_obj_touchControl_Draw_64.gml
+==============================================================================
+display_set_gui_size(gui_width, gui_height);
+global.vkup = YoYo_AddVirtualKey(gui_width - 138, gui_height - 138, 64, 64, 38);
+global.vkright = YoYo_AddVirtualKey(gui_width - 74, gui_height - 74, 64, 64, 39);
+global.vkdown = YoYo_AddVirtualKey(gui_width - 138, gui_height - 74, 64, 64, 40);
+global.vkleft = YoYo_AddVirtualKey(gui_width - 202, gui_height - 74, 64, 64, 37);
+global.vkenter = YoYo_AddVirtualKey(gui_width - 630, gui_height - 74, 64, 64, 1);
+global.vkbackspace = YoYo_AddVirtualKey(gui_width - 550, gui_height - 74, 64, 64, 8);
+draw_sprite(spr_Up, -1, gui_width - 138, gui_height - 138);
+draw_sprite(spr_Right, -1, gui_width - 74, gui_height - 74);
+draw_sprite(spr_Down, -1, gui_width - 138, gui_height - 74);
+draw_sprite(spr_Left, -1, gui_width - 202, gui_height - 74);
+draw_sprite(spr_Confirm, -1, gui_width - 630, gui_height - 74);
+draw_sprite(spr_Back, -1, gui_width - 550, gui_height - 74);
+
+
+==============================================================================
+gml_Room_rm_select1_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+audio_play_music(2, 1);
+
+
+==============================================================================
+gml_Room_rm_select2_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+obj_select1.sprite_index = spr_select2;
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+audio_play_music(2, 1);
+
+
+==============================================================================
+gml_Room_rm_select3_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+obj_select1.sprite_index = spr_select3;
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+audio_play_music(2, 1);
+
+
+==============================================================================
+gml_Room_rm_stgHidden0_Create.gml
+==============================================================================
+audio_play_music(11, 1);
+global.tailsHiddenClear = 1;
+instance_create(view_xview[0], view_yview[0], obj_staticTrans);
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+obj_hudMain.image_speed = 0.25;
+global.character = "tails";
+
+
+==============================================================================
+gml_Room_rm_stgHidden1_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+obj_hudMain.image_speed = 0.25;
+global.character = "knux";
+audio_play_sound(snd_euphoriaVoice, 10, true);
+
+
+==============================================================================
+gml_Room_rm_stgHidden2_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+global.robotnikHiddenClear = 1;
+audio_play_music(13, 1);
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+global.character = "robotnik";
+
+
+==============================================================================
+gml_Room_rm_stgHide_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+global.character = "tails";
+obj_tailsSpriteMask.hideandseek = 1;
+obj_tailsSpriteMask.sprite_index = spr_tailsScaredRight;
+obj_tailsSpriteMask.image_speed = 0.2;
+
+
+==============================================================================
+gml_Room_rm_stgHill_Create.gml
+==============================================================================
+if (global.tailsHiddenClear == 1)
+{
+    instance_create(272, 246, obj_negaRing);
+}
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+obj_hillWater.sprite_index = spr_hillWater;
+obj_hillWater.image_speed = 0.2;
+view_xview[0] = 480;
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+instance_create(700, 300, obj_sonicTree);
+
+
+==============================================================================
+gml_Room_rm_stgRobotnik_Create.gml
+==============================================================================
+if (global.robotnikHiddenClear == 1)
+{
+    instance_create(224, 208, obj_negaRing);
+}
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+view_xview[0] = 416;
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+global.character = "robotnik";
+
+
+==============================================================================
+gml_Room_rm_stgV5_Create.gml
+==============================================================================
+global.hudState = "v5";
+audio_play_music(0, 0);
+instance_create(0, 0, obj_v5ScreamTimer);
+instance_create(view_xview[0], view_yview[0], obj_staticTrans);
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+global.character = "sonic";
+
+
+==============================================================================
+gml_Room_rm_stgYCR_Create.gml
+==============================================================================
+if (os_type == os_android)
+{
+    instance_create(view_xview[0], view_yview[0], obj_touchControl);
+}
+view_xview[0] = 4272;
+instance_create(view_xview[0], view_yview[0], obj_hudMain);
+instance_create(view_xview[0], view_yview[0], obj_score_controller);
+instance_create(view_xview[0], view_yview[0], obj_rings_controller);
+instance_create(view_xview[0], view_yview[0], obj_countup_controller);
+instance_create(view_xview[0] + 13, view_yview[0] + 406, obj_hudIcon);
+instance_create(view_xview[0], view_yview[0], obj_fadeIn);
+global.character = "knux";
+
+
+OUTRAS ENTRADAS QUE REFERENCIAM CONTROLES OU PERSONAGENS
+  Timeline_timeline_tailsHill_1.gml
+    view_object[0] = obj_tailsDummy;
+  gml_Object_obj_STGEntryBall_Create_0.gml
+    if (global.character == "tails")
+    else if (global.character == "robotnik")
+  gml_Object_obj_STGEntryTimer_robotnik_Alarm_0.gml
+    room_goto(rm_stgRobotnik);
+  gml_Object_obj_colHiddenEntry_Collision_0.gml
+    with (obj_knuxSpriteMask)
+    action_create_object(obj_knuxGlitch, 0, 0);
+    with (obj_knuxSpriteMask)
+    with (obj_knuxJumpMask)
+  gml_Object_obj_colHiddenEntry_Create_0.gml
+    if (global.knuxHiddenClear == 1)
+  gml_Object_obj_dogeTrigger_Destroy_0.gml
+    if (global.tailsHiddenClear == 0)
+  gml_Object_obj_doge_Collision_0.gml
+    with (obj_tailsSpriteMask)
+    with (obj_tailsJumpMask)
+  gml_Object_obj_foundYou_Alarm_0.gml
+    with (obj_sonicAppearKnuxAni)
+    with (obj_knuxScared)
+    obj_playerMain.canJump = 0;
+    with (obj_knuxScared)
+  gml_Object_obj_hidden0EndCol_Collision_0.gml
+    with (obj_tailsJumpMask)
+    with (obj_tailsSpriteMask)
+  gml_Object_obj_hidden1EndTrigger_Collision_0.gml
+    with (obj_knuxSpriteMask)
+    with (obj_knuxJumpMask)
+  gml_Object_obj_hidden2EndTrigger_Collision_0.gml
+    with (obj_robotnikSpriteMask)
+  gml_Object_obj_hidden2PaletteHandler_Step_0.gml
+    obj_robotnikSpriteMask.image_blend = c_gray;
+  gml_Object_obj_hidden2Portal_Collision_0.gml
+    with (obj_robotnikSpriteMask)
+  gml_Object_obj_hiddenBGScaler_Step_0.gml
+    obj_knuxSpriteMask.image_blend = c_red;
+    obj_knuxJumpMask.image_blend = c_red;
+  gml_Object_obj_hideSonicAppear_Collision_0.gml
+    obj_playerMain.canJump = 0;
+    action_create_object(obj_sonicFlashTails, view_xview[0], view_yview[0]);
+  gml_Object_obj_hillMusicStop_Destroy_0.gml
+    obj_playerMain.canJump = 0;
+  gml_Object_obj_hillTailsEvent_Collision_0.gml
+    with (obj_tailsSpriteMask)
+    action_create_object(obj_tailsDummy, 0, 0);
+    with (obj_tailsSpriteMask)
+    with (obj_tailsJumpMask)
+  gml_Object_obj_hudIcon_Draw_0.gml
+    if (global.character == "tails")
+    draw_sprite(spr_hudTails, -1, view_xview[0] + 13, view_yview[0] + 406);
+    else if (global.character == "knux")
+    draw_sprite(spr_hudKnux, -1, view_xview[0] + 13, view_yview[0] + 406);
+    else if (global.character == "robotnik")
+  gml_Object_obj_hudMain_Create_0.gml
+    if (global.character == "knux")
+    instance_create(view_xview[0], view_yview[0], obj_hudKnuxPunch);
+  gml_Object_obj_knuxDeath_Create_0.gml
+    with (obj_knuxCry)
+    action_create_object(obj_knuxBlood, 0, 0);
+  gml_Object_obj_knuxGlitch_Alarm_0.gml
+    background_index[0] = bg_robotnik2;
+  gml_Object_obj_knuxGlitch_Create_0.gml
+    global.knuxHiddenClear = 1;
+  gml_Object_obj_messageEndgame1_Create_0.gml
+    if (global.tailsHiddenClear == 1 && global.knuxHiddenClear == 1 && global.robotnikHiddenClear == 1)
+  gml_Object_obj_robotnikBGTrigger2_Destroy_0.gml
+    background_index[0] = bg_robotnik2;
+  gml_Object_obj_robotnikBGTrigger3_Destroy_0.gml
+    background_index[0] = bg_robotnik3;
+  gml_Object_obj_robotnikSonicTrigger_Collision_0.gml
+    with (obj_robotnikSpriteMask)
+    action_create_object(obj_robotnikLast, 0, 0);
+    with (obj_robotnikSpriteMask)
+    action_create_object(obj_sonicAppearKnuxAni, 21520, 4984);
+  gml_Object_obj_robotnikTriggerHidden2_Create_0.gml
+    if (global.robotnikHiddenClear == 1)
+  gml_Object_obj_robotnikTriggerHidden2_Destroy_0.gml
+    if (global.robotnikHiddenClear == 0)
+  gml_Object_obj_sonicAppearKnux_Collision_0.gml
+    action_create_object(obj_sonicAppearKnuxAni, 14140, 153);
+    with (obj_knuxSpriteMask)
+    action_create_object(obj_knuxScared, 0, 0);
+    with (obj_knuxSpriteMask)
+    with (obj_knuxJumpMask)
+  gml_Object_obj_sonicChaseTails_Destroy_0.gml
+    with (obj_tailsSpriteMask)
+    action_create_object(obj_tailsCry, 0, 0);
+    with (obj_tailsJumpMask)
+    with (obj_tailsSpriteMask)
+  gml_Object_obj_sonicFlashTails_Alarm_0.gml
+    action_create_object(obj_sonicChaseTails, view_xview[0], view_yview[0] + 295);
+  gml_Object_obj_sonicKill_Alarm_0.gml
+    with (obj_tailsCry)
+    action_create_object(obj_tailsDie, 0, 0);
+    with (obj_tailsCry)
+  gml_Object_obj_sonicSmirk1_Alarm_0.gml
+    with (obj_knuxCry)
+    action_create_object(obj_knuxDeath, 0, -23);
+  gml_Object_obj_sonicSmokeLeft_Destroy_0.gml
+    if (!instance_exists(obj_knuxCry))
+  gml_Object_obj_sonicSmokeRight_Destroy_0.gml
+    if (!instance_exists(obj_knuxCry))
+  gml_Object_obj_sonicSpriteMask_Step_0.gml
+    if (keyboard_check(vk_left))
+    if (keyboard_check_released(vk_left))
+    if (keyboard_check(vk_right))
+    if (keyboard_check_released(vk_right))
+    if (keyboard_check_released(vk_right) && keyboard_check(vk_left))
+    if (keyboard_check_released(vk_left) && keyboard_check(vk_right))
+    if (obj_playerMain.var_direction == "right" && keyboard_check(vk_right) && keyboard_check(vk_left))
+    if (obj_playerMain.var_direction == "left" && keyboard_check(vk_left) && keyboard_check(vk_right))
+  gml_Object_obj_staticIncrease_Alarm_1.gml
+    with (obj_tailsDummy)
+    with (obj_tailsDummy)
+  gml_Object_obj_staticTrigger3_Destroy_0.gml
+    obj_playerMain.canJump = 0;
+  gml_Object_obj_ycrTimer_Alarm_0.gml
+    with (obj_knuxSpriteMask)
+    action_create_object(obj_knuxCry, 0, 15);
+    with (obj_knuxCry)
+    with (obj_knuxSpriteMask)
+    with (obj_knuxJumpMask)
+  gml_Room_rm_enterHidden1_Create.gml
+    global.character = "knux";
+  gml_Room_rm_enterHill_Create.gml
+    global.character = "tails";
+  gml_Room_rm_enterRobotnik_Create.gml
+    global.character = "robotnik";
+  gml_Room_rm_enterYCR_Create.gml
+    global.character = "knux";
+  gml_Script_startup.gml
+    global.character = "tails";
+    global.tailsHiddenClear = 0;
+    global.knuxHiddenClear = 0;
+    global.robotnikHiddenClear = 0;
+
+SPRITES COM NOMES RELACIONADOS AOS PERSONAGENS E CONTROLES
+  res_knuxCry_0
+  res_knuxCry_1
+  spr_STGEntryText_robotnik_0
+  spr_SonicIdleLeft_0
+  spr_SonicIdleRight_0
+  spr_SonicJump_0
+  spr_SonicJump_1
+  spr_SonicJump_2
+  spr_SonicLeft_0
+  spr_SonicLeft_1
+  spr_SonicLeft_2
+  spr_SonicLeft_3
+  spr_SonicLeft_4
+  spr_SonicLeft_5
+  spr_SonicLeft_6
+  spr_SonicLeft_7
+  spr_SonicRight_0
+  spr_SonicRight_1
+  spr_SonicRight_2
+  spr_SonicRight_3
+  spr_SonicRight_4
+  spr_SonicRight_5
+  spr_SonicRight_6
+  spr_SonicRight_7
+  spr_bloodKnux_0
+  spr_bloodKnux_1
+  spr_bloodKnux_2
+  spr_bloodKnux_3
+  spr_colHiddenEntry_0
+  spr_hidden0Bridge1_0
+  spr_hidden0EdgeLeft_0
+  spr_hidden0EdgeRight_0
+  spr_hidden0FloorBottom_0
+  spr_hidden0LavaTop_0
+  spr_hidden0LavaTop_1
+  spr_hidden0LavaTop_10
+  spr_hidden0LavaTop_11
+  spr_hidden0LavaTop_12
+  spr_hidden0LavaTop_13
+  spr_hidden0LavaTop_14
+  spr_hidden0LavaTop_15
+  spr_hidden0LavaTop_2
+  spr_hidden0LavaTop_3
+  spr_hidden0LavaTop_4
+  spr_hidden0LavaTop_5
+  spr_hidden0LavaTop_6
+  spr_hidden0LavaTop_7
+  spr_hidden0LavaTop_8
+  spr_hidden0LavaTop_9
+  spr_hidden0MainFloorTop_0
+  spr_hidden0MainFloor_0
+  spr_hidden0StairsDown_0
+  spr_hidden0StairsUp_0
+  spr_hidden0lavamain_0
+  spr_hidden0lavamain_1
+  spr_hidden0lavamain_10
+  spr_hidden0lavamain_11
+  spr_hidden0lavamain_12
+  spr_hidden0lavamain_13
+  spr_hidden0lavamain_14
+  spr_hidden0lavamain_15
+  spr_hidden0lavamain_2
+  spr_hidden0lavamain_3
+  spr_hidden0lavamain_4
+  spr_hidden0lavamain_5
+  spr_hidden0lavamain_6
+  spr_hidden0lavamain_7
+  spr_hidden0lavamain_8
+  spr_hidden0lavamain_9
+  spr_hidden2Floor1_0
+  spr_hiddenFloor1_0
+  spr_hiddenFloor1_1
+  spr_hiddenFloor1_2
+  spr_hiddenFloor1_3
+  spr_hiddenFloor1_4
+  spr_hiddenFloor1_5
+  spr_hiddenFloor1_6
+  spr_hiddenFloor1_7
+  spr_hillSonicEyesClosed_0
+  spr_hillSonicEyesOpen_0
+  spr_hudEgg_0
+  spr_hudHidden1_0
+  spr_hudHidden1_1
+  spr_hudHidden1_2
+  spr_hudKnux_0
+  spr_hudTails_0
+  spr_hudV5_0
+  spr_hudV5_1
+  spr_hudmain_0
+  spr_hudmain_1
+  spr_knuxDeath_0
+  spr_knuxDeath_1
+  spr_knuxFright_0
+  spr_knuxGlitch_0
+  spr_knuxIdleLeft_0
+  spr_knuxIdleRight_0
+  spr_knuxJump_0
+  spr_knuxJump_1
+  spr_knuxJump_2
+  spr_knuxJump_3
+  spr_knuxLeft_0
+  spr_knuxLeft_1
+  spr_knuxLeft_2
+  spr_knuxLeft_3
+  spr_knuxLeft_4
+  spr_knuxLeft_5
+  spr_knuxLeft_6
+  spr_knuxLeft_7
+  spr_knuxPunchIcon_0
+  spr_knuxPunchLeft_0
+  spr_knuxPunchLeft_1
+  spr_knuxPunchLeft_2
+  spr_knuxPunchLeft_3
+  spr_knuxPunchLeft_4
+  spr_knuxPunchLeft_5
+  spr_knuxPunchLeft_6
+  spr_knuxPunchRight_0
+  spr_knuxPunchRight_1
+  spr_knuxPunchRight_2
+  spr_knuxPunchRight_3
+  spr_knuxPunchRight_4
+  spr_knuxPunchRight_5
+  spr_knuxPunchRight_6
+  spr_knuxRight_0
+  spr_knuxRight_1
+  spr_knuxRight_2
+  spr_knuxRight_3
+  spr_knuxRight_4
+  spr_knuxRight_5
+  spr_knuxRight_6
+  spr_knuxRight_7
+  spr_robotnikIdleLeft_0
+  spr_robotnikIdleRight_0
+  spr_robotnikLeft_0
+  spr_robotnikLeft_1
+  spr_robotnikLeft_2
+  spr_robotnikLeft_3
+  spr_robotnikRight_0
+  spr_robotnikRight_1
+  spr_robotnikRight_2
+  spr_robotnikRight_3
+  spr_select1_0
+  spr_select2_0
+  spr_select3_0
+  spr_selectCursor_0
+  spr_selectCursor_1
+  spr_selectStatic_0
+  spr_selectStatic_1
+  spr_selectStatic_2
+  spr_sonicChaseTails_0
+  spr_sonicChaseTails_1
+  spr_sonicChaseTails_2
+  spr_sonicChaseTails_3
+  spr_sonicFlashTails_0
+  spr_sonicFlashTails_1
+  spr_sonicFlashTails_10
+  spr_sonicFlashTails_11
+  spr_sonicFlashTails_12
+  spr_sonicFlashTails_13
+  spr_sonicFlashTails_14
+  spr_sonicFlashTails_15
+  spr_sonicFlashTails_16
+  spr_sonicFlashTails_2
+  spr_sonicFlashTails_3
+  spr_sonicFlashTails_4
+  spr_sonicFlashTails_5
+  spr_sonicFlashTails_6
+  spr_sonicFlashTails_7
+  spr_sonicFlashTails_8
+  spr_sonicFlashTails_9
+  spr_sonicKillAppearTails_0
+  spr_sonicKillAppearTails_1
+  spr_sonicKillAppearTails_2
+  spr_sonicKillAppearTails_3
+  spr_sonicKillAppearTails_4
+  spr_sonicKillAppearTails_5
+  spr_sonicKillAppearTails_6
+  spr_sonicKillKnux_0
+  spr_sonicKillKnux_1
+  spr_sonicKillTails_0
+  spr_sonicKillTails_1
+  spr_sonicSmirk1_0
+  spr_sonicSmokeLeft_0
+  spr_sonicSmokeLeft_1
+  spr_sonicSmokeLeft_2
+  spr_sonicSmokeLeft_3
+  spr_sonicSmokeLeft_4
+  spr_sonicSmokeLeft_5
+  spr_sonicSmokeRight_0
+  spr_sonicSmokeRight_1
+  spr_sonicSmokeRight_2
+  spr_sonicSmokeRight_3
+  spr_sonicSmokeRight_4
+  spr_sonicSmokeRight_5
+  spr_sonicTree1_0
+  spr_sonicTree2_0
+  spr_sonicTree3_0
+  spr_tailsCrying_0
+  spr_tailsCrying_1
+  spr_tailsDeath_0
+  spr_tailsDeath_1
+  spr_tailsDeath_2
+  spr_tailsDeath_3
+  spr_tailsDeath_4
+  spr_tailsHappy_0
+  spr_tailsHorror_0
+  spr_tailsIdleLeft_0
+  spr_tailsIdleLeft_1
+  spr_tailsIdleLeft_2
+  spr_tailsIdleLeft_3
+  spr_tailsIdleRight_0
+  spr_tailsIdleRight_1
+  spr_tailsIdleRight_2
+  spr_tailsIdleRight_3
+  spr_tailsJumpLeft_0
+  spr_tailsJumpLeft_1
+  spr_tailsJumpLeft_2
+  spr_tailsJumpLeft_3
+  spr_tailsJump_0
+  spr_tailsJump_1
+  spr_tailsJump_2
+  spr_tailsJump_3
+  spr_tailsLeft_0
+  spr_tailsLeft_1
+  spr_tailsLeft_2
+  spr_tailsLeft_3
+  spr_tailsLeft_4
+  spr_tailsLeft_5
+  spr_tailsLeft_6
+  spr_tailsLeft_7
+  spr_tailsPoke_0
+  spr_tailsPuzzled_0
+  spr_tailsRight_0
+  spr_tailsRight_1
+  spr_tailsRight_2
+  spr_tailsRight_3
+  spr_tailsRight_4
+  spr_tailsRight_5
+  spr_tailsRight_6
+  spr_tailsRight_7
+  spr_tailsScaredLeft_0
+  spr_tailsScaredLeft_1
+  spr_tailsScaredRight_0
+  spr_tailsScaredRight_1
+  spr_tailsStartCry_0
+  spr_tailsStartCry_1
+  spr_tailsStartCry_2
+  spr_tailsStartCry_3
+  spr_titleSonicIdle_0
+  spr_titleSonicIdle_1
+  spr_titleSonicSpawn_0
+  spr_titleSonicSpawn_1
+  spr_titleSonicSpawn_2
+  spr_titleSonicSpawn_3
+  spr_titleSonicSpawn_4
+  spr_titleSonicSpawn_5
+  spr_v5BG_0
+  spr_v5BG_1
+  spr_v5BG_2
+  spr_v5BG_3
+  spr_v5BG_4
+  spr_v5BG_5
+  spr_v5BG_6
+  spr_v5BG_7
+  spr_v5Black_0
+  spr_v5Bones_0
+  spr_v5Endgame_0
+  spr_v5FaceSonic_0
+  spr_v5GorePole_0
+  spr_v5Hanging_0
+  spr_v5Static_0
+  spr_v5Static_1
+  spr_v5Static_2
+  spr_v5Static_3
+
+SALAS IDENTIFICADAS NO JOGO
+  rm_startup
+  rm_titleScreen
+  rm_select1
+  rm_select2
+  rm_select3
+  rm_stgHill
+  rm_stgHide
+  rm_stgYCR
+  rm_stgRobotnik
+  rm_stgHidden0
+  rm_stgHidden1
+  rm_stgHidden2
+  rm_stgV5
+  rm_round2
+  rm_IAMGOD
+
+ARQUIVOS DE AUDIO EXPORTADOS
+  export_report.txt
+  sfx_kefka.wav
+  snd_StaticBleed.wav
+  snd_bgmHillEnd.wav
+  snd_chaseEnd.wav
+  snd_enterHiddenLevel.wav
+  snd_euphoriaVoice.wav
+  snd_gore.wav
+  snd_jump.wav
+  snd_kefkaDemonic.wav
+  snd_knuxCry.wav
+  snd_knuxPunch.wav
+  snd_msgAppear.wav
+  snd_ringget.wav
+  snd_roun2.wav
+  snd_sonicAppear.wav
+  snd_sonicAppearKnux.wav
+  snd_sonicLunge.wav
+  snd_static.wav
+  snd_staticHillEnd.wav
+  snd_tailsDeath.wav
+  snd_v5Static.wav
+  snd_yourenext.wav
+  voice_diehands.wav
+  voice_eatheart.wav
+  voice_flesh.wav
+  voice_foundyou.wav
+  voice_playwithme.wav
+  voice_round2.wav
+  voice_souls.wav
+  voice_tooslow.wav

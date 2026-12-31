@@ -1,0 +1,1 @@
+global.playerscore = 0;

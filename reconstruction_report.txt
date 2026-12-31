@@ -1,0 +1,21 @@
+=== RECONSTRUCAO DO SONIC.EXE ===
+Referencia: assets/SONIC.EXE
+SHA-256 esperado: c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+Segmentos encontrados: 7
+     8000000 bytes  extracted/SONIC_ENVIO_1/SONIC.EXE.part001
+     8000000 bytes  extracted/SONIC_ENVIO_1/SONIC.EXE.part002
+     8000000 bytes  extracted/SONIC_ENVIO_2/SONIC.EXE.part003
+     8000000 bytes  extracted/SONIC_ENVIO_2/SONIC.EXE.part004
+     8000000 bytes  extracted/SONIC_ENVIO_3/SONIC.EXE.part005
+     8000000 bytes  extracted/SONIC_ENVIO_3/SONIC.EXE.part006
+     2132480 bytes  extracted/SONIC_ENVIO_3/SONIC.EXE.part007
+Scripts .bat encontrados: ['extracted/SONIC_ENVIO_3/RECONSTRUIR_SONIC.bat']
+
+--- Ordem indicada por extracted/SONIC_ENVIO_3/RECONSTRUIR_SONIC.bat ---
+Destino indicado: SONIC.EXE
+Ordem indicada: ['SONIC.EXE.part001', 'SONIC.EXE.part002', 'SONIC.EXE.part003', 'SONIC.EXE.part004', 'SONIC.EXE.part005', 'SONIC.EXE.part006', 'SONIC.EXE.part007']
+[MATCH EXATO] ordem do .bat: extracted/SONIC_ENVIO_3/RECONSTRUIR_SONIC.bat
+  Tamanho: 50132480 bytes
+  SHA-256: c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+
+RESULTADO: RECONSTRUCAO VALIDADA POR SHA-256

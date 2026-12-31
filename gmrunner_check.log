@@ -1,0 +1,9 @@
+[load] /home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/converted_game/data.win read and parsed in 0.00s
+Game:       SONIC.EXE
+GameMaker:  GameMaker Studio 1.3-1.4 (build 1354), bytecode 15
+Content:    34 rooms, 153 objects, 2 scripts, 152 sprites, 44 sounds, 0 shaders
+Functions:  1 not implemented (calls do nothing and return 0):
+              YoYo_AddVirtualKey                       6 call sites
+Verdict:    may run - unimplemented functions could break parts of it
+
+buttons: a=vk_space b=X select=vk_escape start=vk_enter up=vk_up down=vk_down left=vk_left right=vk_right | on screen: a b start left right | keys in the game: vk_enter vk_space vk_left vk_right X

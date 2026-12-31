@@ -1,0 +1,39 @@
+=== RELATORIO DE EXECUTAVEIS ===
+
+[assets/SONIC.EXE]
+tamanho: 50132480 bytes
+sha256: c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+assinatura MZ: True
+seccoes: 5
+  .text      vsize=0x5e2c rawsize=0x6000
+  .data      vsize=0x1b6c rawsize=0x400
+  .idata     vsize=0x10ae rawsize=0x1200
+  .rsrc      vsize=0x2fc6fa8 rawsize=0x2fc7000
+  .reloc     vsize=0xb74 rawsize=0xc00
+marcador 'data.win': 1 ocorrencia(s)
+
+[assets/Sonic7.exe]
+tamanho: 3013632 bytes
+sha256: 65cc8e7ac3f898d900523b0b68e8f005a953bb4638a0bbfdb952735d0a37c36b
+assinatura MZ: True
+seccoes: 5
+  .text      vsize=0x21779f rawsize=0x217800
+  .rdata     vsize=0x5f2b8 rawsize=0x5f400
+  .data      vsize=0x178a24 rawsize=0x2a800
+  .mydata    vsize=0x8 rawsize=0x200
+  .rsrc      vsize=0x3e1b0 rawsize=0x3e200
+marcador 'GameMaker': 19 ocorrencia(s)
+marcador 'YoYo': 55 ocorrencia(s)
+marcador 'data.win': 1 ocorrencia(s)
+
+[SONIC_RECONSTRUIDO.exe]
+tamanho: 50132480 bytes
+sha256: c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+assinatura MZ: True
+seccoes: 5
+  .text      vsize=0x5e2c rawsize=0x6000
+  .data      vsize=0x1b6c rawsize=0x400
+  .idata     vsize=0x10ae rawsize=0x1200
+  .rsrc      vsize=0x2fc6fa8 rawsize=0x2fc7000
+  .reloc     vsize=0xb74 rawsize=0xc00
+marcador 'data.win': 1 ocorrencia(s)

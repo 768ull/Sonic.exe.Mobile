@@ -1,0 +1,6 @@
+Original bytecode: 13
+Output bytecode: 15
+Code entries: 345
+Sprites: 152
+Rooms: 34
+Audio entries: 44

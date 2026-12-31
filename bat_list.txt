@@ -1,0 +1,1 @@
+extracted/SONIC_ENVIO_3/RECONSTRUIR_SONIC.bat

@@ -1,0 +1,69 @@
+arquivo: assets/data.win tamanho=42043016 sha256=91d05213b51e31834ba99451fe008f1179f7cbb5b6c00721cfde9838bcba077d
+FORM: 42043008 bytes
+
+chunks (21):
+  GEN8  offset=0x00000008 tamanho=264
+  OPTN  offset=0x00000118 tamanho=144
+  EXTN  offset=0x000001b0 tamanho=4
+  SOND  offset=0x000001bc tamanho=1764
+  SPRT  offset=0x000008a8 tamanho=1619684
+  BGND  offset=0x0018bf94 tamanho=436
+  PATH  offset=0x0018c150 tamanho=4
+  SCPT  offset=0x0018c15c tamanho=28
+  SHDR  offset=0x0018c180 tamanho=4
+  FONT  offset=0x0018c18c tamanho=4452
+  TMLN  offset=0x0018d2f8 tamanho=160
+  OBJT  offset=0x0018d3a0 tamanho=52372
+  ROOM  offset=0x0019a03c tamanho=110956
+  DAFL  offset=0x001b51b0 tamanho=0
+  TPAG  offset=0x001b51b8 tamanho=11992
+  CODE  offset=0x001b8098 tamanho=40476
+  VARI  offset=0x001c1ebc tamanho=804
+  FUNC  offset=0x001c21e8 tamanho=516
+  STRG  offset=0x001c23f4 tamanho=29956
+  TXTR  offset=0x001c9900 tamanho=21425136
+  AUDO  offset=0x016384f8 tamanho=18743688
+
+STRG: 957 strings
+strings completas gravadas em datawin_strings.txt
+
+SOND: 44 entradas
+  gravado em nomes_sond.txt; primeiros 80: ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+  primeira entrada ep=0x278 dwords=['0x1c3e75', '0x64', '0x1c3e83', '0x1c3e8c', '0x0', '0x3f800000', '0x0', '0x1', '0xffffffff', '0x1c3e9e']
+
+SPRT: 152 entradas
+  gravado em nomes_sprt.txt; primeiros 80: ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+  primeira entrada ep=0xb14 dwords=['0x1c458e', '0xe00', '0x130', '0x0', '0xdff', '0x12f', '0x86', '0x0', '0x0', '0x0']
+
+BGND: 18 entradas
+  gravado em nomes_bgnd.txt; primeiros 80: ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+  primeira entrada ep=0x18bfe8 dwords=['0x1c5172', '0x0', '0x0', '0x0', '0x1b7ede', '0x1c5184', '0x0', '0x0', '0x0', '0x1b7ef4']
+
+SCPT: 2 entradas
+  gravado em nomes_scpt.txt; primeiros 80: ['?', '?']
+  primeira entrada ep=0x18c170 dwords=['0x1c38d3', '0x0', '0x1c38a9', '0x1', '0x52444853', '0x4', '0x0', '0x544e4f46', '0x1164', '0x2']
+
+FONT: 2 entradas
+  gravado em nomes_font.txt; primeiros 80: ['?', '?']
+  primeira entrada ep=0x18c1a0 dwords=['0x1c52ba', '0x1c52c4', '0x11', '0x1', '0x1', '0x10020', '0x7f', '0x1b806a', '0x3f800000', '0x3f800000']
+
+TMLN: 1 entradas
+  gravado em nomes_tmln.txt; primeiros 80: ['(']
+  primeira entrada ep=0x18d308 dwords=['0x1c52f2', '0x2', '0x64', '0x18d320', '0x104', '0x18d360', '0x1', '0x18d328', '0x1', '0x21d']
+
+OBJT: 153 entradas
+  gravado em nomes_objt.txt; primeiros 80: ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+  primeira entrada ep=0x18d610 dwords=['0x1c530e', '0x5c', '0x0', '0x0', '0x0', '0x0', '0xffffff9c', '0xffffffff', '0x0', '0x0']
+
+ROOM: 34 entradas
+  gravado em nomes_room.txt; primeiros 80: ['x', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '`', '0', '?', '?', '?', 'p', '?', '?', '?', '?', 'p', '?', '?', 'X', '?', '?', '?', '?']
+  primeira entrada ep=0x19a0d0 dwords=['0x1c5fdf', '0x1c5309', '0x280', '0x1e0', '0x3c', '0x0', '0x0', '0x1', '0xffffffff', '0x2']
+
+TPAG: primeiroDWORD=461
+CODE: primeiroDWORD=345
+VARI: primeiroDWORD=1848165
+FUNC: primeiroDWORD=1848096
+TXTR: primeiroDWORD=11
+AUDO: primeiroDWORD=30
+
+=== FIM ===

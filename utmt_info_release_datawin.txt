@@ -1,0 +1,16 @@
+Trying to load file: '/home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/assets/data.win.release'
+Quick Information:
+Project Name - "Sonic7"
+Is GMS2 - False
+Is YYC - False
+Bytecode version - 13
+Configuration name - "Default"
+44 Sounds, 152 Sprites, 18 Backgrounds
+0 Paths, 2 Scripts, 0 Shaders
+2 Fonts, 1 Timelines, 153 Game Objects
+34 Rooms, 0 Extensions, 461 Texture Page Items
+345 Code Entries, 67 Variables, 43 Functions
+957 Strings, 11 Embedded Textures
+957 Strings
+11 Embedded Textures
+30 Embedded Audio

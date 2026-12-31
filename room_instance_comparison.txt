@@ -1,0 +1,15 @@
+COMPARAÇÃO DAS SALAS: data.win embutido no SONIC.EXE x data.win solto do Release
+Original instalado: assets/installer_payload/data.win
+Release solto: assets/data.win.release
+Salas no instalador: 34
+Salas no Release: 34
+Tamanho de cada ROOM chunk: 110956 bytes
+Bytes diferentes no ROOM chunk: 3
+SHA-256 ROOM (instalador): a39858e886468f5f8187b4d251c663f8532dd5e6b70b392e73928c830616e34a
+SHA-256 ROOM (Release): c2a6f578651632c123a80915ee0307caebab0b14eab788cd1193522972c73643
+
+SALA rm_stgYCR (22000x480): instância 100601 (obj_colHiddenEntry): x: 16 -> 2048; y: 0 -> 200
+
+Salas com alterações detectadas: 1
+Bytes diferentes cobertos por registros de instâncias: 3/3
+Os dados GML foram comparados separadamente no gml_version_comparison.txt.

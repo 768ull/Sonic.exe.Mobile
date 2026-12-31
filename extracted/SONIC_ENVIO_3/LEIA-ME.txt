@@ -1,0 +1,24 @@
+SONIC.EXE - PARTES DIVIDIDAS PARA ANEXOS
+
+Arquivo original: SONIC.EXE (50,132,480 bytes)
+Quantidade de partes: 7
+Tamanho maximo por parte: 8,000,000 bytes
+
+COMO RECONSTRUIR NO WINDOWS:
+1. Baixe todas as partes e coloque-as na mesma pasta.
+2. Coloque tambem o arquivo RECONSTRUIR_SONIC.bat nessa pasta.
+3. De dois cliques em RECONSTRUIR_SONIC.bat.
+4. O arquivo SONIC.EXE original sera recriado nessa pasta.
+
+IMPORTANTE: as partes nao funcionam individualmente. Todas sao necessarias.
+SHA-256 do arquivo original/reconstruido:
+c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+
+Partes:
+SONIC.EXE.part001 - 8,000,000 bytes
+SONIC.EXE.part002 - 8,000,000 bytes
+SONIC.EXE.part003 - 8,000,000 bytes
+SONIC.EXE.part004 - 8,000,000 bytes
+SONIC.EXE.part005 - 8,000,000 bytes
+SONIC.EXE.part006 - 8,000,000 bytes
+SONIC.EXE.part007 - 2,132,480 bytes

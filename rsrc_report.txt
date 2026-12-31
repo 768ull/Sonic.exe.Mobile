@@ -1,0 +1,50 @@
+arquivo: assets/SONIC.EXE tamanho=50132480
+sha256: c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8
+seccao .text    va=0x1000 vsize=0x5e2c raw=0x400 rawsize=0x6000
+seccao .data    va=0x7000 vsize=0x1b6c raw=0x6400 rawsize=0x400
+seccao .idata   va=0x9000 vsize=0x10ae raw=0x6800 rawsize=0x1200
+seccao .rsrc    va=0xb000 vsize=0x2fc6fa8 raw=0x7a00 rawsize=0x2fc7000
+seccao .reloc   va=0x2fd2000 vsize=0xb74 raw=0x2fcea00 rawsize=0xc00
+
+.rsrc em raw 0x7a00 tamanho 0x2fc7000
+RECURSO /AVI/3001/1033                                     tamanho=11802 tipo=desconhecido fileoff=0x81d0
+RECURSO /3/1/1033                                          tamanho=67624 tipo=desconhecido fileoff=0xafec
+RECURSO /5/2001/2057                                       tamanho=754 tipo=desconhecido fileoff=0x1b814
+RECURSO /5/2002/2057                                       tamanho=432 tipo=desconhecido fileoff=0x1bb08
+RECURSO /5/2003/2057                                       tamanho=358 tipo=desconhecido fileoff=0x1bcb8
+RECURSO /5/2004/2057                                       tamanho=448 tipo=desconhecido fileoff=0x1be20
+RECURSO /5/2005/2057                                       tamanho=304 tipo=desconhecido fileoff=0x1bfe0
+RECURSO /5/2006/2057                                       tamanho=288 tipo=desconhecido fileoff=0x1c110
+RECURSO /6/63/2057                                         tamanho=140 tipo=desconhecido fileoff=0x1c230
+RECURSO /6/76/2057                                         tamanho=1318 tipo=desconhecido fileoff=0x1c2bc
+RECURSO /6/77/2057                                         tamanho=1486 tipo=desconhecido fileoff=0x1c7e4
+RECURSO /6/80/2057                                         tamanho=1200 tipo=desconhecido fileoff=0x1cdb4
+RECURSO /6/83/2057                                         tamanho=1090 tipo=desconhecido fileoff=0x1d264
+RECURSO /6/85/2057                                         tamanho=972 tipo=desconhecido fileoff=0x1d6a8
+RECURSO /10/ADMQCMD/1033                                   tamanho=7 tipo=desconhecido fileoff=0x1da74
+RECURSO /10/CABINET/2057                                   tamanho=50003007 tipo=cab fileoff=0x1da7c
+  -> gravado em carved/10_CABINET_2057.cab (sha256=992b40f013f8293d93a91cc77a8719139c53a4229eaa0302e98eaa41e3291ee6)
+RECURSO /10/EXTRACTOPT/2057                                tamanho=4 tipo=desconhecido fileoff=0x2fcd6bc
+RECURSO /10/FILESIZES/2057                                 tamanho=36 tipo=desconhecido fileoff=0x2fcd6c0
+RECURSO /10/FINISHMSG/2057                                 tamanho=7 tipo=desconhecido fileoff=0x2fcd6e4
+RECURSO /10/LICENSE/2057                                   tamanho=7 tipo=desconhecido fileoff=0x2fcd6ec
+RECURSO /10/PACKINSTSPACE/2057                             tamanho=4 tipo=desconhecido fileoff=0x2fcd6f4
+RECURSO /10/POSTRUNPROGRAM/1033                            tamanho=7 tipo=desconhecido fileoff=0x2fcd6f8
+RECURSO /10/REBOOT/2057                                    tamanho=4 tipo=desconhecido fileoff=0x2fcd700
+RECURSO /10/RUNPROGRAM/1033                                tamanho=13 tipo=desconhecido fileoff=0x2fcd704
+RECURSO /10/SHOWWINDOW/2057                                tamanho=4 tipo=desconhecido fileoff=0x2fcd714
+RECURSO /10/TITLE/2057                                     tamanho=15 tipo=desconhecido fileoff=0x2fcd718
+RECURSO /10/UPROMPT/2057                                   tamanho=7 tipo=desconhecido fileoff=0x2fcd728
+RECURSO /10/USRQCMD/1033                                   tamanho=7 tipo=desconhecido fileoff=0x2fcd730
+RECURSO /14/3000/1033                                      tamanho=20 tipo=desconhecido fileoff=0x2fcd738
+RECURSO /16/1/1033                                         tamanho=1056 tipo=desconhecido fileoff=0x2fcd74c
+RECURSO /16/1/2057                                         tamanho=2132 tipo=desconhecido fileoff=0x2fcdb6c
+RECURSO /24/1/1033                                         tamanho=1511 tipo=desconhecido fileoff=0x2fce3c0
+
+--- varredura global de assinaturas ---
+cab        1 ocorrencia(s); primeiras: ['0x1da7c']
+gzip       799 ocorrencia(s); primeiras: ['0x24560', '0x32c8e', '0x4be7e', '0x5b2eb', '0x6c755', '0xb0543', '0xb2f90', '0xb4f8e', '0xc0c6f', '0xca6bd', '0xcaa3a', '0xd10d5', '0xd10fc', '0xe999c', '0xf18df', '0xf3974', '0xfb765', '0x10712d', '0x111089', '0x115561', '0x12addb', '0x15048c', '0x1519ee', '0x152fe7', '0x173366', '0x191560', '0x19c3e8', '0x1bda02', '0x1f458e', '0x20f9cd']
+bzip2      5 ocorrencia(s); primeiras: ['0x588fbd', '0x11ed6dd', '0x1db8418', '0x24f3d8d', '0x2a9591c']
+pe         4 ocorrencia(s); primeiras: ['0x0', '0x5988', '0x5e5d', '0x5f09']
+
+=== FIM ===

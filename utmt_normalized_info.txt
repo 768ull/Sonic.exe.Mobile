@@ -1,0 +1,24 @@
+Trying to load file: '/tmp/SONIC_BYTECODE15.data.win'
+Unhandled exception: UndertaleModLib.UndertaleSerializationException: Reading out of chunk bounds
+at 0000011C while reading chunk GEN8
+ ---> System.IO.IOException: Reading out of chunk bounds
+   at UndertaleModLib.Util.BufferBinaryReader.ChunkBuffer.Read(Byte[] buffer, Int32 count) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 40
+   at UndertaleModLib.Util.BufferBinaryReader.ReadToBuffer(Int32 count) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 169
+   at UndertaleModLib.Util.BufferBinaryReader.ReadInt64() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 272
+   at UndertaleModLib.Util.AdaptiveBinaryReader.ReadInt64() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/AdaptiveBinaryReader.cs:line 231
+   at UndertaleModLib.Models.UndertaleGeneralInfo.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Models/UndertaleGeneralInfo.cs:line 611
+   at UndertaleModLib.UndertaleReader.ReadUndertaleObject[T]() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 679
+   at UndertaleModLib.UndertaleSingleChunk`1.UnserializeChunk(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 201
+   at UndertaleModLib.UndertaleChunk.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 88
+   --- End of inner exception stack trace ---
+   at UndertaleModLib.UndertaleChunk.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 129
+   at UndertaleModLib.UndertaleReader.ReadUndertaleChunk() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 249
+   at UndertaleModLib.UndertaleChunkFORM.UnserializeChunk(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunks.cs:line 134
+   at UndertaleModLib.UndertaleReader.ReadUndertaleData() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 303
+   at UndertaleModLib.UndertaleIO.Read(Stream stream, WarningHandlerDelegate warningHandler, MessageHandlerDelegate messageHandler, Boolean onlyGeneralInfo) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 1020
+   at UndertaleModCli.Program.ReadDataFile(FileInfo datafile, WarningHandlerDelegate warningHandler, MessageHandlerDelegate messageHandler) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 1293
+   at UndertaleModCli.Program..ctor(FileInfo datafile, Boolean verbose, DirectoryInfo output) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 341
+   at UndertaleModCli.Program.Info(InfoOptions options) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 473
+   at UndertaleModCli.Program.<>c__DisplayClass34_0.<Main>b__2(ParseResult parseResult) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 196
+   at System.CommandLine.Invocation.AnonymousSynchronousCommandLineAction.Invoke(ParseResult parseResult)
+   at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult parseResult)

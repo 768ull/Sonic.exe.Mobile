@@ -1,0 +1,43 @@
+SONIC.EXE é um instalador PE32 com recurso CABINET interno.
+Arquivos extraídos do CABINET:
+D3DX9_43.dll 1998168 bytes
+Sonic7.exe 3013632 bytes
+data.win 42043016 bytes
+snd_bgmGameOver.ogg 154003 bytes
+snd_bgmHidden1.ogg 1811197 bytes
+snd_bgmHidden2.ogg 481110 bytes
+snd_bgmHide.ogg 447850 bytes
+snd_bgmHill.ogg 1245566 bytes
+snd_bgmRobotnik.ogg 2463336 bytes
+snd_bgmSelect.ogg 2187723 bytes
+snd_bgmTitle.ogg 92044 bytes
+snd_bgmV5.ogg 1016125 bytes
+snd_bgmYCR.ogg 2973578 bytes
+snd_bgm_drowning.ogg 159905 bytes
+snd_bgm_mindfuckery.ogg 215148 bytes
+snd_endgameMessage1.ogg 405830 bytes
+sns_bgmHidden0.ogg 390078 bytes
+
+Hashes do conteúdo real instalado:
+0b28546be22c71834501f7d7185ede5d79742457331c7ee09efc14490dd64f5f  assets/installer_payload/D3DX9_43.dll
+65cc8e7ac3f898d900523b0b68e8f005a953bb4638a0bbfdb952735d0a37c36b  assets/installer_payload/Sonic7.exe
+91d05213b51e31834ba99451fe008f1179f7cbb5b6c00721cfde9838bcba077d  assets/installer_payload/data.win
+8225c04a91a6c99aa0774ce81f07b96595310fc968bcfddd4ca2b968f3166011  assets/installer_payload/snd_bgmGameOver.ogg
+d5db5769eb96825ff18307fa00493888a16986b3a58849fd529a1e11c747ad61  assets/installer_payload/snd_bgmHidden1.ogg
+d6749e3575b36a1fa1cf95cedb38fcdf5024587d871a7372eecd258f385f7e9f  assets/installer_payload/snd_bgmHidden2.ogg
+f43c9c8c0290cbea64ca97beb3c3175594c164fe921600f1db50a15d43399696  assets/installer_payload/snd_bgmHide.ogg
+f0b4d3e296eff8f2e6575464d682976b1459d1be78c4dfb47115048299f7805b  assets/installer_payload/snd_bgmHill.ogg
+8437df12782eb220baa37db0477b3ed752ecc021acd936fce947cabbd362f782  assets/installer_payload/snd_bgmRobotnik.ogg
+d743b3dd9e5bfb20ad3fde405c3797ae5976d249af4884d46f59b7d3416c9dab  assets/installer_payload/snd_bgmSelect.ogg
+0d62a711e942471b65db28a037d128a8ac1040ba2cbd43f8825ebd81a88a0c70  assets/installer_payload/snd_bgmTitle.ogg
+627a3a45bd724acfbacb7d71d5508cddeeef6fc7c1068e81ea93efacbb8f8016  assets/installer_payload/snd_bgmV5.ogg
+9fbed9b99cf1ff364c1524d623ad0a9eeba2694e6d39be66dc44e98dc8081e75  assets/installer_payload/snd_bgmYCR.ogg
+7a6f45111cfae828de1358978f77eb6093d97d0382fa486da0dbed70a2835fd2  assets/installer_payload/snd_bgm_drowning.ogg
+e173b922b19ed9ec070b02902ce5ae5bbd349c0c4a4e4bd2b53e700f8064b1b5  assets/installer_payload/snd_bgm_mindfuckery.ogg
+df977f6f6ca8196b4fb04ebe1dbb77c83372c4e59448d9ae8740061ab833cb33  assets/installer_payload/snd_endgameMessage1.ogg
+416bbcc37ed59f1dbbb6f4d000af3f9b77ed1976bcc2cd9d200b670a2a889513  assets/installer_payload/sns_bgmHidden0.ogg
+
+Comparação do data.win solto do Release com o data.win do instalador:
+e807021986736bf7b8e7fc47c0a022bfb99dc1e307a22a59cfdf685c58cbc77d  assets/data.win.release
+91d05213b51e31834ba99451fe008f1179f7cbb5b6c00721cfde9838bcba077d  assets/data.win
+DIVERGÊNCIA: o data.win solto não é idêntico ao data.win dentro do instalador.

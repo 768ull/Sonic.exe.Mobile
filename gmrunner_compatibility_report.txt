@@ -1,0 +1,189 @@
+Arquivo original: assets/data.win
+91d05213b51e31834ba99451fe008f1179f7cbb5b6c00721cfde9838bcba077d  assets/data.win
+Versao original: bytecode 13 (GameMaker 1.x antigo)
+UndertaleModTool convert status: 0
+Trying to load file: '/home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/assets/data.win'
+[MESSAGE]: Counting objects of chunk GEN8
+[MESSAGE]: Counting objects of chunk OPTN
+[MESSAGE]: Counting objects of chunk EXTN
+[MESSAGE]: Counting objects of chunk SOND
+[MESSAGE]: Counting objects of chunk SPRT
+[MESSAGE]: Counting objects of chunk BGND
+[MESSAGE]: Counting objects of chunk PATH
+[MESSAGE]: Counting objects of chunk SCPT
+[MESSAGE]: Counting objects of chunk SHDR
+[MESSAGE]: Counting objects of chunk FONT
+[MESSAGE]: Counting objects of chunk TMLN
+[MESSAGE]: Counting objects of chunk OBJT
+[MESSAGE]: Counting objects of chunk ROOM
+[MESSAGE]: Counting objects of chunk DAFL
+[MESSAGE]: Counting objects of chunk TPAG
+[MESSAGE]: Counting objects of chunk CODE
+[MESSAGE]: Counting objects of chunk VARI
+[MESSAGE]: Counting objects of chunk FUNC
+[MESSAGE]: Counting objects of chunk STRG
+[MESSAGE]: Counting objects of chunk TXTR
+[MESSAGE]: Counting objects of chunk AUDO
+[MESSAGE]: Reading chunk GEN8
+[MESSAGE]: Reading chunk OPTN
+[MESSAGE]: Reading chunk EXTN
+[MESSAGE]: Reading chunk SOND
+[MESSAGE]: Reading chunk SPRT
+[MESSAGE]: Reading chunk BGND
+[MESSAGE]: Reading chunk PATH
+[MESSAGE]: Reading chunk SCPT
+[MESSAGE]: Reading chunk SHDR
+[MESSAGE]: Reading chunk FONT
+[MESSAGE]: Reading chunk TMLN
+[MESSAGE]: Reading chunk OBJT
+[MESSAGE]: Reading chunk ROOM
+[MESSAGE]: Reading chunk DAFL
+[MESSAGE]: Reading chunk TPAG
+[MESSAGE]: Reading chunk CODE
+[MESSAGE]: Reading chunk VARI
+[MESSAGE]: Reading chunk FUNC
+[MESSAGE]: Reading chunk STRG
+[MESSAGE]: Reading chunk TXTR
+[MESSAGE]: Reading chunk AUDO
+[MESSAGE]: Resolving resource IDs...
+Attempting to execute '1/home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/tools/upgrade_bytecode.csx'...
+Formato bytecode atualizado para 15; o arquivo de origem nao foi alterado.
+Finished executing '/home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/tools/upgrade_bytecode.csx'
+Saving new data file to '/tmp/SONIC_BYTECODE15.data.win'
+[MESSAGE]: Writing chunk FORM
+[MESSAGE]: Writing chunk GEN8
+[MESSAGE]: Writing chunk OPTN
+[MESSAGE]: Writing chunk EXTN
+[MESSAGE]: Writing chunk SOND
+[MESSAGE]: Writing chunk SPRT
+[MESSAGE]: Writing chunk BGND
+[MESSAGE]: Writing chunk PATH
+[MESSAGE]: Writing chunk SCPT
+[MESSAGE]: Writing chunk SHDR
+[MESSAGE]: Writing chunk FONT
+[MESSAGE]: Writing chunk TMLN
+[MESSAGE]: Writing chunk OBJT
+[MESSAGE]: Writing chunk ROOM
+[MESSAGE]: Writing chunk DAFL
+[MESSAGE]: Writing chunk TPAG
+[MESSAGE]: Writing chunk CODE
+[MESSAGE]: Writing chunk VARI
+[MESSAGE]: Writing chunk FUNC
+[MESSAGE]: Writing chunk STRG
+[MESSAGE]: Writing chunk TXTR
+[MESSAGE]: Writing chunk AUDO
+[MESSAGE]: Flushing remaining buffer data...
+Saved data file to '/tmp/SONIC_BYTECODE15.data.win'
+Trying to load file: '/tmp/SONIC_BYTECODE15.data.win'
+Unhandled exception: UndertaleModLib.UndertaleSerializationException: Reading out of chunk bounds
+at 0000011C while reading chunk GEN8
+ ---> System.IO.IOException: Reading out of chunk bounds
+   at UndertaleModLib.Util.BufferBinaryReader.ChunkBuffer.Read(Byte[] buffer, Int32 count) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 40
+   at UndertaleModLib.Util.BufferBinaryReader.ReadToBuffer(Int32 count) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 169
+   at UndertaleModLib.Util.BufferBinaryReader.ReadInt64() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/BufferBinaryReader.cs:line 272
+   at UndertaleModLib.Util.AdaptiveBinaryReader.ReadInt64() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Util/AdaptiveBinaryReader.cs:line 231
+   at UndertaleModLib.Models.UndertaleGeneralInfo.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/Models/UndertaleGeneralInfo.cs:line 611
+   at UndertaleModLib.UndertaleReader.ReadUndertaleObject[T]() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 679
+   at UndertaleModLib.UndertaleSingleChunk`1.UnserializeChunk(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 201
+   at UndertaleModLib.UndertaleChunk.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 88
+   --- End of inner exception stack trace ---
+   at UndertaleModLib.UndertaleChunk.Unserialize(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunkTypes.cs:line 129
+   at UndertaleModLib.UndertaleReader.ReadUndertaleChunk() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 249
+   at UndertaleModLib.UndertaleChunkFORM.UnserializeChunk(UndertaleReader reader) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleChunks.cs:line 134
+   at UndertaleModLib.UndertaleReader.ReadUndertaleData() in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 303
+   at UndertaleModLib.UndertaleIO.Read(Stream stream, WarningHandlerDelegate warningHandler, MessageHandlerDelegate messageHandler, Boolean onlyGeneralInfo) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModLib/UndertaleIO.cs:line 1020
+   at UndertaleModCli.Program.ReadDataFile(FileInfo datafile, WarningHandlerDelegate warningHandler, MessageHandlerDelegate messageHandler) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 1293
+   at UndertaleModCli.Program..ctor(FileInfo datafile, Boolean verbose, DirectoryInfo output) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 341
+   at UndertaleModCli.Program.Info(InfoOptions options) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 473
+   at UndertaleModCli.Program.<>c__DisplayClass34_0.<Main>b__2(ParseResult parseResult) in /home/runner/work/UndertaleModTool/UndertaleModTool/UndertaleModCli/Program.cs:line 196
+   at System.CommandLine.Invocation.AnonymousSynchronousCommandLineAction.Invoke(ParseResult parseResult)
+   at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult parseResult)
+Runtime build dependencies status: 0
+Note: switching to 'c9ce8403ae25732d50c2b10e633a900b1ad1d36c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at c9ce840 Merge pull request #4 from KliffDesaix/studio1-functions
+CMake status: 0
+Build status: 0
+GMRunner --check status: 0
+[load] /home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/converted_game/data.win read and parsed in 0.00s
+Game:       SONIC.EXE
+GameMaker:  GameMaker Studio 1.3-1.4 (build 1354), bytecode 15
+Content:    34 rooms, 153 objects, 2 scripts, 152 sprites, 44 sounds, 0 shaders
+Functions:  1 not implemented (calls do nothing and return 0):
+              YoYo_AddVirtualKey                       6 call sites
+Verdict:    may run - unimplemented functions could break parts of it
+
+buttons: a=vk_space b=X select=vk_escape start=vk_enter up=vk_up down=vk_down left=vk_left right=vk_right | on screen: a b start left right | keys in the game: vk_enter vk_space vk_left vk_right X
+GMRunner --smoke status: 0
+[load] /home/runner/work/Sonic.exe.Mobile/Sonic.exe.Mobile/converted_game/data.win read and parsed in 0.00s
+[runner] 1 functions are not implemented yet: YoYo_AddVirtualKey
+[load] code 0.00s, textures 0.00s (11 pages), audio 0.00s, global scripts 0.00s
+[load] first room 0.00s
+**********************************.
+Sonic.EXE by MY5TCrimson. Initializing...
+Initialized. Starting the Nightmare.
+**********************************.
+**********************************.
+Sonic.EXE by MY5TCrimson. Initializing...
+Initialized. Starting the Nightmare.
+**********************************.
+[gml] variable view_yview read before being set in gml_Object_obj_rings_controller_Draw_0 (step 1532, room rm_stgHill)
+[gml] variable view_xview read before being set in gml_Object_obj_rings_controller_Draw_0 (step 1532, room rm_stgHill)
+[gml] unable to add a string and a number in gml_Object_obj_playerMain_Step_0 (step 1588, room rm_stgHill)
+[gml] write of hideandseek to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] write of sprite_index to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] write of image_speed to object 1 with no instances in gml_Room_rm_stgHide_Create (step 1621, room rm_stgHide)
+[gml] variable y read before being set in gml_Object_obj_hidden0bridge1_Create_0 (step 1891, room rm_stgHidden0)
+[gml] write of image_blend to object 3 with no instances in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable background_yscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable background_xscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0 (step 1982, room rm_stgHidden1)
+[gml] variable room_speed read before being set in gml_Object_obj_v5ScreamTimer_Create_0 (step 2161, room rm_stgV5)
+[gml] variable x read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable image_index read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable sprite_index read before being set in gml_Object_obj_v5Black_Draw_0 (step 2162, room rm_stgV5)
+[gml] variable os_type read before being set in gml_Object_obj_round2_Draw_0 (step 2522, room rm_round2)
+
+==== smoke test: SONIC.EXE
+GameMaker:  GameMaker Studio 1.3-1.4 (build 1354)
+Run:        900 boot steps, then 34 rooms x 90 steps (3960 steps, 0.1 s)
+Result:     0 distinct errors, 0 rooms with errors, 0 runner crashes, 0 unimplemented functions, game_end called 0 times
+
+Errors (event aborted) (0)
+
+Unimplemented engine functions (called, did nothing) (0)
+
+Warnings (15)
+      1x  unable to add a string and a number in gml_Object_obj_playerMain_Step_0
+      1x  variable background_xscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  variable background_yscale read before being set in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  variable image_index read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable os_type read before being set in gml_Object_obj_round2_Draw_0
+      1x  variable room_speed read before being set in gml_Object_obj_v5ScreamTimer_Create_0
+      1x  variable sprite_index read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable view_xview read before being set in gml_Object_obj_rings_controller_Draw_0
+      1x  variable view_yview read before being set in gml_Object_obj_rings_controller_Draw_0
+      1x  variable x read before being set in gml_Object_obj_v5Black_Draw_0
+      1x  variable y read before being set in gml_Object_obj_hidden0bridge1_Create_0
+      1x  write of hideandseek to object 1 with no instances in gml_Room_rm_stgHide_Create
+      1x  write of image_blend to object 3 with no instances in gml_Object_obj_hiddenBGScaler_Step_0
+      1x  write of image_speed to object 1 with no instances in gml_Room_rm_stgHide_Create
+      1x  write of sprite_index to object 1 with no instances in gml_Room_rm_stgHide_Create
+
+Note: rooms are entered directly, skipping the game's own setup for them, so some errors
+seen only during "rooms" can be artefacts of that. Errors during "boot" happen in normal play.
+RESULTADO: formato 15 aceito e smoke test concluido.
