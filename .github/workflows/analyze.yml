@@ -22,10 +22,11 @@ jobs:
           curl -fL --retry 3 -o assets/SONIC_ENVIO_1.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_1.zip
           curl -fL --retry 3 -o assets/SONIC_ENVIO_2.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_2.zip
           curl -fL --retry 3 -o assets/SONIC_ENVIO_3.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_3.zip
+          curl -fL --retry 3 -o assets/SONIC_TRES_PACOTES.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_TRES_PACOTES.zip
           curl -fL --retry 3 -o assets/SONIC.EXE https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC.EXE
           curl -fL --retry 3 -o assets/Sonic7.exe https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/Sonic7.exe
           curl -fL --retry 3 -o assets/data.win https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/data.win
-          for f in SONIC_ENVIO_1.zip SONIC_ENVIO_2.zip SONIC_ENVIO_3.zip; do
+          for f in SONIC_ENVIO_1.zip SONIC_ENVIO_2.zip SONIC_ENVIO_3.zip SONIC_TRES_PACOTES.zip; do
             test -s "assets/$f"
             unzip -tq "assets/$f"
           done
@@ -82,6 +83,7 @@ jobs:
           cp assets/data.win assets/data.win.release
           cp assets/installer_payload/data.win assets/data.win
           python3 tools/compare_room_chunks.py --original assets/installer_payload/data.win --release assets/data.win.release --output room_instance_comparison.txt
+          python3 tools/audit_release_assets.py | tee release_assets_audit.txt
           {
             echo "SONIC.EXE é um instalador PE32 com recurso CABINET interno."
             echo "Arquivos extraídos do CABINET:"
@@ -271,6 +273,14 @@ jobs:
             leia-me-pacotes.txt
             embedded_payload_report.txt
             room_instance_comparison.txt
+            release_assets_audit.txt
+            assets/SONIC_TRES_PACOTES.zip
+            assets/SONIC_ENVIO_1.zip
+            assets/SONIC_ENVIO_2.zip
+            assets/SONIC_ENVIO_3.zip
+            assets/SONIC.EXE
+            assets/Sonic7.exe
+            assets/data.win.release
             assets/installer_payload/
             assets/data.win.release
             datawin_strings.txt
