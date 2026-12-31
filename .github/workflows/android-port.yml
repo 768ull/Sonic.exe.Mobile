@@ -175,8 +175,11 @@ jobs:
           APK=gmrunner/android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | tee apk_badging.txt
-          unzip -l "$APK" | grep -E 'assets/sonic/(data.win|gmrunner.ini|Sonic7.exe|D3DX9_43.dll|snd_.*\\.ogg|sns_.*\\.ogg)' | tee apk_game_assets.txt
-          OGG_COUNT=$(unzip -Z1 "$APK" | grep -Ec '^assets/sonic/[^/]+\\.ogg          cp "$APK" SonicEXE-Mobile.apk
+          unzip -l "$APK" | grep -E 'assets/sonic/(data.win|gmrunner.ini|Sonic7.exe|D3DX9_43.dll)' | tee apk_game_assets.txt
+          OGG_COUNT=$(unzip -Z1 "$APK" | grep -E '^assets/sonic/[^/]+[.]ogg$' | wc -l)
+          test "$OGG_COUNT" -eq 14
+          sha256sum "$APK" | tee apk_sha256.txt
+          cp "$APK" SonicEXE-Mobile.apk
 
       - name: Publicar APK no pré-lançamento Sonic
         env:
