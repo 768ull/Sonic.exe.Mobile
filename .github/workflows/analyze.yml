@@ -81,6 +81,7 @@ jobs:
           test "$(find assets/installer_payload -maxdepth 1 -type f -name '*.ogg' | wc -l)" -eq 14
           cp assets/data.win assets/data.win.release
           cp assets/installer_payload/data.win assets/data.win
+          python3 tools/compare_room_chunks.py --original assets/installer_payload/data.win --release assets/data.win.release --output room_instance_comparison.txt
           {
             echo "SONIC.EXE é um instalador PE32 com recurso CABINET interno."
             echo "Arquivos extraídos do CABINET:"
@@ -159,7 +160,7 @@ jobs:
               "SOMENTE NO ARQUIVO SOLTO:",
               *only_release,
           ]
-          Path("gml_version_comparison.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          Path("gml_version_comparison.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
           print("\\n".join(lines))
           PY
 
@@ -269,6 +270,7 @@ jobs:
             bat_contents.txt
             leia-me-pacotes.txt
             embedded_payload_report.txt
+            room_instance_comparison.txt
             assets/installer_payload/
             assets/data.win.release
             datawin_strings.txt
