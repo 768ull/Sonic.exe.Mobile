@@ -62,9 +62,17 @@ m = m.replace(launcher_anchor, '''        <activity
 ''', 1)
 game_activity_close = '''            android:preferMinimalPostProcessing="true" />
 '''
+game_activity_open = '''            android:preferMinimalPostProcessing="true" />
+'''
 if game_activity_close not in m:
     raise SystemExit("GameActivity closing manifest line not found")
-m = m.replace(game_activity_close, game_activity_close + launcher_intent, 1)
+m = m.replace(
+    game_activity_close,
+    '''            android:preferMinimalPostProcessing="true">
+''' + launcher_intent + '''        </activity>
+''',
+    1
+)
 manifest.write_text(m, encoding="utf-8")
 
 java = r'''package org.gmrunner.app;
