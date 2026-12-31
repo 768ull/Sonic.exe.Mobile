@@ -1,4 +1,4 @@
-name: Fase 1 - Analise e reconstrucao do Sonic.exe
+name: Analise profunda e reconstrucao do Sonic.exe
 on:
   push:
     paths:
@@ -12,73 +12,142 @@ permissions:
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
-      - name: Baixar anexos da release Sonic
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Baixar os tres pacotes do Release Sonic
         run: |
           mkdir -p assets
-          gh release download Sonic --repo 768ull/Sonic.exe.Mobile --dir assets
-          ls -la assets
+          curl -fL --retry 3 -o assets/SONIC_ENVIO_1.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_1.zip
+          curl -fL --retry 3 -o assets/SONIC_ENVIO_2.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_2.zip
+          curl -fL --retry 3 -o assets/SONIC_ENVIO_3.zip https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC_ENVIO_3.zip
+          curl -fL --retry 3 -o assets/SONIC.EXE https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/SONIC.EXE
+          curl -fL --retry 3 -o assets/Sonic7.exe https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/Sonic7.exe
+          curl -fL --retry 3 -o assets/data.win https://github.com/768ull/Sonic.exe.Mobile/releases/download/Sonic/data.win
+          for f in SONIC_ENVIO_1.zip SONIC_ENVIO_2.zip SONIC_ENVIO_3.zip; do
+            test -s "assets/$f"
+            unzip -tq "assets/$f"
+          done
+          test -s assets/SONIC.EXE
+          test -s assets/Sonic7.exe
+          test -s assets/data.win
 
-      - name: Verificar SHA-256 dos anexos
+      - name: Registrar SHA-256 dos arquivos recebidos
         run: |
           cd assets
           sha256sum * | tee ../hashes_assets.txt
 
-      - name: Extrair os tres pacotes
+      - name: Extrair os tres ZIPs complementares em conjunto
         run: |
           mkdir -p extracted
           for z in assets/SONIC_ENVIO_1.zip assets/SONIC_ENVIO_2.zip assets/SONIC_ENVIO_3.zip; do
             d="extracted/$(basename "$z" .zip)"
             mkdir -p "$d"
-            unzip -o "$z" -d "$d" || echo "FALHA ao extrair $z" >> erros.txt
+            unzip -q "$z" -d "$d"
           done
-          { echo "--- Inventario (tamanho em bytes / caminho) ---";
+          test "$(find extracted -type f -name 'SONIC.EXE.part*' | wc -l)" -eq 7
+          { echo "--- Inventario (bytes / caminho) ---";
             find extracted -type f -printf "%10s  %p\n" | sort -k2;
-            echo "--- SHA-256 por arquivo ---";
+            echo "--- SHA-256 dos arquivos extraidos ---";
             find extracted -type f -exec sha256sum {} + | sort -k2; } > extracted_inventory.txt
 
-      - name: Conteudo dos arquivos .bat
+      - name: Ler instrucoes e ordem do BAT
         run: |
           find extracted assets -iname "*.bat" -print > bat_list.txt || true
-          while IFS= read -r b; do echo "===== $b ====="; cat "$b"; echo; done < bat_list.txt > bat_contents.txt || true
+          while IFS= read -r b; do
+            echo "===== $b ====="
+            cat "$b"
+            echo
+          done < bat_list.txt > bat_contents.txt || true
+          find extracted -iname "LEIA-ME.txt" -exec sh -c 'echo "===== $1 ====="; cat "$1"' _ {} \; > leia-me-pacotes.txt
 
-      - name: Reconstruir SONIC.EXE
-        run: python3 tools/reconstruct.py || true
-        continue-on-error: true
+      - name: Reconstruir e validar SONIC.EXE por SHA-256
+        run: python3 tools/reconstruct.py
 
-      - name: Analisar data.win
-        run: python3 tools/analyze_datawin.py || true
-        continue-on-error: true
+      - name: Analisar contêineres PE e data.win
+        run: |
+          python3 tools/analyze_datawin.py
+          python3 tools/rsrc_extract.py
+          python3 tools/exe_report.py
 
-      - name: Dissecar recursos do SONIC.EXE
-        run: python3 tools/rsrc_extract.py || true
-        continue-on-error: true
+      - name: Preparar UndertaleModTool CLI para Linux
+        run: |
+          curl -fL --retry 3 \
+            -o /tmp/utmt-cli.zip \
+            https://github.com/UnderminersTeam/UndertaleModTool/releases/download/0.9.2.0/UTMT_CLI_v0.9.2.0-Ubuntu.zip
+          echo "d182f00c0e5ced8d9252aa1f796374cfee077a3889a658e70b68685f9cd559c7  /tmp/utmt-cli.zip" | sha256sum --check
+          mkdir -p /tmp/utmt-cli
+          unzip -q /tmp/utmt-cli.zip -d /tmp/utmt-cli
+          find /tmp/utmt-cli -maxdepth 3 -type f -printf '%p\n' | head -80
+          CLI="$(find /tmp/utmt-cli -type f \( -name 'UndertaleModCli' -o -name 'UndertaleModCli.exe' \) | head -1)"
+          test -n "$CLI"
+          chmod +x "$CLI"
+          echo "UTMT_CLI=$CLI" >> "$GITHUB_ENV"
 
-      - name: Relatorio dos executaveis
-        run: python3 tools/exe_report.py || true
-        continue-on-error: true
+      - name: Ler metadados do GameMaker e exportar codigo, sprites e texturas
+        run: |
+          mkdir -p analysis_dump
+          "$UTMT_CLI" info assets/data.win | tee utmt_info.txt
+          "$UTMT_CLI" dump assets/data.win \
+            --output analysis_dump \
+            --code UMT_DUMP_ALL \
+            --strings \
+            --textures \
+            --sprites \
+            --verbose 2>&1 | tee utmt_dump.log
 
-      - name: Upload de artefatos
+      - name: Exportar audio interno sem modificar data.win
+        run: |
+          "$UTMT_CLI" load assets/data.win \
+            --scripts tools/export_sounds.csx \
+            --output analysis_dump \
+            --verbose 2>&1 | tee utmt_sounds.log
+
+      - name: Analisar codigo GML, entradas e recursos exportados
+        run: |
+          python3 tools/summarize_gml.py
+          { echo "--- Arquivos exportados ---";
+            find analysis_dump -type f -printf "%10s  %p\n" | sort -k2;
+            echo "--- Quantidades ---";
+            printf "GML: "; find analysis_dump/CodeEntries -type f -name '*.gml' 2>/dev/null | wc -l;
+            printf "Sprites PNG: "; find analysis_dump/Sprites -type f -name '*.png' 2>/dev/null | wc -l;
+            printf "Texturas PNG: "; find analysis_dump/EmbeddedTextures -type f -name '*.png' 2>/dev/null | wc -l;
+            printf "Audio: "; find analysis_dump/Sounds -type f ! -name 'export_report.txt' 2>/dev/null | wc -l; } > gamemaker_export_inventory.txt
+
+      - name: Publicar artefatos completos da analise
         uses: actions/upload-artifact@v4
         with:
-          name: analise-fase-1
-          path: "*.txt"
-          if-no-files-found: warn
+          name: sonic-original-game-analysis
+          path: |
+            reconstruction_report.txt
+            exe_report.txt
+            datawin_report.txt
+            rsrc_report.txt
+            hashes_assets.txt
+            extracted_inventory.txt
+            bat_contents.txt
+            leia-me-pacotes.txt
+            datawin_strings.txt
+            utmt_info.txt
+            utmt_dump.log
+            utmt_sounds.log
+            gml_analysis_report.txt
+            gamemaker_export_inventory.txt
+            analysis_dump/
+            SONIC_RECONSTRUIDO.exe
+          if-no-files-found: error
+          compression-level: 6
 
-      - name: Publicar resultados na branch analysis
+      - name: Publicar relatorios na branch analysis
         run: |
-          mkdir -p /tmp/results
-          cp -v *.txt /tmp/results/ || true
-          git config user.name "vibe-analysis-bot"
+          mkdir -p /tmp/sonic-results
+          cp -v *.txt /tmp/sonic-results/
+          git config user.name "sonic-analysis-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan analysis
           git rm -rf --quiet . || true
-          cp /tmp/results/*.txt .
-          ls -la
+          cp /tmp/sonic-results/*.txt .
           git add -A
-          git commit -m "Analise fase 2b: resultados com traceback blindado (automatico)" || echo "nada para commitar"
+          git commit -m "Analise profunda: decompilacao GML e inventario de recursos"
           git push origin analysis --force

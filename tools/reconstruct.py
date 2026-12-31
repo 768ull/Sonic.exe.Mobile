@@ -1,107 +1,144 @@
-import os, re, glob, hashlib
+import glob
+import hashlib
+import os
+import re
+import sys
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def natural_key(path):
+    return [int(part) for part in re.findall(r"\d+", os.path.basename(path))]
+
 
 def main():
-    def sha(p):
-        h = hashlib.sha256()
-        with open(p, 'rb') as f:
-            for c in iter(lambda: f.read(1 << 20), b''):
-                h.update(c)
-        return h.hexdigest()
+    report_path = "reconstruction_report.txt"
+    lines = []
 
-    rep = open('reconstruction_report.txt', 'w', encoding='utf-8')
-    def w(s=''):
-        rep.write(s + '\n'); print(s, flush=True)
+    def log(message=""):
+        lines.append(str(message))
+        print(message, flush=True)
 
-    w('=== RECONSTRUCAO DO EXECUTAVEL ===')
-    ref = 'assets/SONIC.EXE'
-    ref_hash = sha(ref) if os.path.exists(ref) else None
-    w('SONIC.EXE de referencia (release): %s' % ref_hash)
+    reference = "assets/SONIC.EXE"
+    expected_hash = sha256(reference) if os.path.isfile(reference) else None
+    log("=== RECONSTRUCAO DO SONIC.EXE ===")
+    log(f"Referencia: {reference if expected_hash else 'ausente'}")
+    log(f"SHA-256 esperado: {expected_hash or 'NAO DISPONIVEL'}")
 
-    bats = sorted(set(glob.glob('extracted/**/*.bat', recursive=True) + glob.glob('assets/*.bat')))
-    w('.bat encontrados: %s' % bats)
+    part_paths = sorted(
+        glob.glob("extracted/**/SONIC.EXE.part*", recursive=True),
+        key=natural_key,
+    )
+    part_names = [os.path.basename(path) for path in part_paths]
+    expected_names = [f"SONIC.EXE.part{i:03d}" for i in range(1, 8)]
+    log(f"Segmentos encontrados: {len(part_paths)}")
+    for path in part_paths:
+        log(f"  {os.path.getsize(path):>10} bytes  {path}")
 
-    def find_by_name(name):
-        hits = glob.glob('**/' + os.path.basename(name), recursive=True)
-        return hits[0] if hits else None
+    if part_names != expected_names:
+        log(f"[ERRO] Sequencia esperada: {expected_names}")
+        log(f"[ERRO] Sequencia recebida: {part_names}")
+        with open(report_path, "w", encoding="utf-8") as stream:
+            stream.write("\n".join(lines) + "\n")
+        return 1
+
+    by_basename = {}
+    for path in part_paths:
+        by_basename.setdefault(os.path.basename(path), []).append(path)
+
+    bat_files = sorted(set(
+        glob.glob("extracted/**/*.bat", recursive=True)
+        + glob.glob("assets/*.bat")
+    ))
+    log(f"Scripts .bat encontrados: {bat_files or 'nenhum'}")
 
     candidates = []
-    for bat in bats:
+    for bat_path in bat_files:
         try:
-            text = open(bat, 'rb').read().decode('latin-1')
-        except Exception as e:
-            w('nao consegui ler %s: %s' % (bat, e)); continue
-        w('')
-        w('--- conteudo de %s ---' % bat)
-        w(text)
-        base = os.path.dirname(bat)
-        for m in re.finditer(r'(?im)^\s*copy\s+/b\s+(.+?)\s*$', text):
-            line = m.group(1)
-            w('linha copy /b detectada: %s' % line)
-            parts = [p.strip().strip('"') for p in line.split('+') if p.strip()]
-            if not parts:
+            bat_text = open(bat_path, "rb").read().decode("latin-1")
+        except OSError as exc:
+            log(f"[AVISO] Nao foi possivel ler {bat_path}: {exc}")
+            continue
+
+        log("")
+        log(f"--- Ordem indicada por {bat_path} ---")
+        for line in bat_text.splitlines():
+            match = re.match(r"^\s*copy\s+/b\s+(.+?)\s+([^\s]+)\s*$", line, re.I)
+            if not match:
                 continue
-            tail = parts[-1].split()
-            srcs = parts[:-1] + tail[1:]
+
+            source_expression, destination = match.groups()
+            source_names = [
+                token.strip().strip('"').replace("\\", "/").split("/")[-1]
+                for token in source_expression.split("+")
+                if token.strip()
+            ]
+            log(f"Destino indicado: {destination}")
+            log(f"Ordem indicada: {source_names}")
+
             resolved = []
-            ok = True
-            for s in srcs:
-                s = s.strip().strip('"')
-                p1 = os.path.join(base, s)
-                if os.path.exists(p1):
-                    resolved.append(p1)
-                else:
-                    alt = find_by_name(s)
-                    if alt:
-                        resolved.append(alt)
-                    else:
-                        w('  segmento nao encontrado: %s' % s)
-                        ok = False
-            if ok and resolved:
-                candidates.append(('%s (ordem do .bat)' % bat, resolved))
+            valid = True
+            for name in source_names:
+                matches = by_basename.get(name, [])
+                if len(matches) != 1:
+                    log(f"[ERRO] Segmento ausente ou duplicado: {name} ({len(matches)} ocorrencias)")
+                    valid = False
+                    break
+                resolved.append(matches[0])
 
-    all_files = [p for p in glob.glob('extracted/**/*', recursive=True) if os.path.isfile(p)]
-    seg_files = [p for p in all_files
-                 if not p.lower().endswith(('.bat', '.zip', '.exe', '.txt', '.sha256', '.md5', '.dll'))
-                 and re.search(r'(?i)part0*\d+', os.path.basename(p))]
-    if len(seg_files) > 1 and ref_hash:
-        def natkey(p):
-            nums = re.findall(r'(\d+)', os.path.basename(p))
-            return [int(x) for x in nums] if nums else [0]
-        ordered = sorted(seg_files, key=natkey)
-        candidates.append(('ordem numerica pelo nome (fallback)', ordered))
+            if valid and len(resolved) == 7:
+                candidates.append((f"ordem do .bat: {bat_path}", resolved))
+            elif valid:
+                log(f"[AVISO] O .bat listou {len(resolved)} segmentos; eram esperados 7.")
 
-    w('')
-    w('candidatos de reconstrucao: %d' % len(candidates))
-    match = False
+    candidates.append(("ordem numerica dos segmentos", part_paths))
+
+    reconstructed = "SONIC_RECONSTRUIDO.exe"
+    matched = False
     for label, paths in candidates:
+        temporary = reconstructed + ".tmp"
         try:
-            with open('SONIC_RECONSTRUIDO.exe', 'wb') as o:
-                for p in paths:
-                    with open(p, 'rb') as i:
+            with open(temporary, "wb") as output:
+                for path in paths:
+                    with open(path, "rb") as source:
                         while True:
-                            c = i.read(1 << 20)
-                            if not c:
+                            chunk = source.read(1024 * 1024)
+                            if not chunk:
                                 break
-                            o.write(c)
-        except Exception as e:
-            w('[FALHA] %s: %s' % (label, e)); continue
-        h = sha('SONIC_RECONSTRUIDO.exe')
-        size = os.path.getsize('SONIC_RECONSTRUIDO.exe')
-        ok = (ref_hash is not None and h == ref_hash)
-        w('[%s] %s | tamanho=%d sha256=%s' % ('MATCH EXATO' if ok else 'diferente  ', label, size, h))
-        if ok:
-            match = True
-    w('')
-    w('resultado final: %s' % ('RECONSTRUCAO VALIDADA POR SHA-256' if match else 'sem correspondencia exata ainda'))
-    w('=== FIM ===')
-    rep.close()
+                            output.write(chunk)
+            size = os.path.getsize(temporary)
+            digest = sha256(temporary)
+            is_match = expected_hash is not None and digest == expected_hash
+            log(f"[{'MATCH EXATO' if is_match else 'DIVERGENTE'}] {label}")
+            log(f"  Tamanho: {size} bytes")
+            log(f"  SHA-256: {digest}")
+            if is_match:
+                os.replace(temporary, reconstructed)
+                matched = True
+                break
+        except OSError as exc:
+            log(f"[FALHA] {label}: {exc}")
+        finally:
+            if os.path.exists(temporary):
+                os.remove(temporary)
+
+    log("")
+    log(
+        "RESULTADO: RECONSTRUCAO VALIDADA POR SHA-256"
+        if matched else
+        "RESULTADO: NAO FOI POSSIVEL VALIDAR A RECONSTRUCAO"
+    )
+    with open(report_path, "w", encoding="utf-8") as stream:
+        stream.write("\n".join(lines) + "\n")
+
+    return 0 if matched else 1
 
 
-import traceback
-try:
-    main()
-except Exception:
-    import traceback as tb
-    with open("erros_reconstruct.txt", "w", encoding="utf-8") as f:
-        tb.print_exc(file=f)
-    print("ERRO capturado em erros_reconstruct.txt")
+if __name__ == "__main__":
+    sys.exit(main())
