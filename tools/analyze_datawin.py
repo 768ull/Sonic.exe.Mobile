@@ -1,27 +1,33 @@
 import struct, os, glob, hashlib
 
-def sha(p):
-    h = hashlib.sha256()
-    with open(p, 'rb') as f:
-        for c in iter(lambda: f.read(1 << 20), b''):
-            h.update(c)
-    return h.hexdigest()
+def main():
+    def sha(p):
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for c in iter(lambda: f.read(1 << 20), b''):
+                h.update(c)
+        return h.hexdigest()
 
-rep = open('datawin_report.txt', 'w', encoding='utf-8')
-def w(s=''):
-    rep.write(s + '\n')
+    rep = open('datawin_report.txt', 'w', encoding='utf-8')
+    def w(s=''):
+        rep.write(s + '\n')
+        try:
+            rep.flush()
+        except Exception:
+            pass
 
-def valid_chunk_name(b):
-    return len(b) == 4 and all((65 <= c <= 90) or (48 <= c <= 57) for c in b)
+    def valid_chunk_name(b):
+        return len(b) == 4 and all((65 <= c <= 90) or (48 <= c <= 57) for c in b)
 
-path = 'assets/data.win'
-if not os.path.exists(path):
-    hits = glob.glob('extracted/**/data.win', recursive=True)
-    path = hits[0] if hits else None
+    path = 'assets/data.win'
+    if not os.path.exists(path):
+        hits = glob.glob('extracted/**/data.win', recursive=True)
+        path = hits[0] if hits else None
+    if not path:
+        w('data.win nao encontrado')
+        rep.close()
+        return
 
-if not path:
-    w('data.win nao encontrado')
-else:
     data = open(path, 'rb').read()
     w('arquivo: %s tamanho=%d sha256=%s' % (path, len(data), sha(path)))
     total = struct.unpack('<I', data[4:8])[0]
@@ -36,14 +42,13 @@ else:
         size = struct.unpack('<I', data[off + 4:off + 8])[0]
         chunks.append((name.decode('latin-1'), off, size))
         off += 8 + size
-
     w('')
     w('chunks (%d):' % len(chunks))
     for n, o, s in chunks:
         w('  %-5s offset=0x%08x tamanho=%d' % (n, o, s))
 
     def read_str(ptr):
-        if ptr is None or ptr + 4 > len(data) or ptr < 0:
+        if ptr is None or ptr < 0 or ptr + 4 > len(data):
             return None
         slen = struct.unpack('<I', data[ptr:ptr + 4])[0]
         if slen == 0 or slen > 4096 or ptr + 4 + slen > len(data):
@@ -57,101 +62,77 @@ else:
             return t
         return None
 
-    # mapa de ponteiros STRG
-    strmap = {}
     for n, o, s in chunks:
         if n == 'STRG' and s >= 8:
             base = o + 8
             cnt = struct.unpack('<I', data[base:base + 4])[0]
             w('')
             w('STRG: %d strings' % cnt)
-            allstr = []
+            lines = []
             for i in range(cnt):
                 try:
                     ptr = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
                     st = read_str(ptr)
-                    strmap[ptr] = st or '<ilegivel>'
-                    allstr.append((ptr, st))
+                    lines.append('%d\t%s' % (ptr, st if st else '<ilegivel>'))
                 except Exception:
-                    allstr.append((0, None))
+                    lines.append('0\t<ilegivel>')
             with open('datawin_strings.txt', 'w', encoding='utf-8') as f:
-                f.write('\n'.join((str(p) + '\t' + (t if t else '<ilegivel>')) for p, t in allstr))
-            w('todas as strings gravadas em datawin_strings.txt (formato: offset\ttexto)')
+                f.write('\n'.join(lines))
+            w('strings completas gravadas em datawin_strings.txt')
             break
 
     w('')
     for n, o, s in chunks:
-        if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'SCPT', 'FONT') and s >= 8:
+        if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'SCPT', 'FONT', 'TMLN') and s >= 8:
             base = o + 8
             cnt = struct.unpack('<I', data[base:base + 4])[0]
-            w('%s: %d entradas (diagnostico de ponteiros)' % (n, cnt))
+            w('%s: %d entradas' % (n, cnt))
             names = []
-            for i in range(min(cnt, 500)):
+            for i in range(min(cnt, 2000)):
                 try:
                     ep = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
                 except Exception:
                     names.append('?'); continue
                 found = None
-                for cand in range(0, 40, 4):
+                for cand in range(0, 64, 4):
                     if ep + cand + 4 <= len(data):
                         v = struct.unpack('<I', data[ep + cand:ep + cand + 4])[0]
                         st = read_str(v)
                         if st:
                             found = st
                             break
-                if found is None and ep in strmap:
-                    found = strmap[ep]
                 names.append(found if found else '?')
             fname = 'nomes_%s.txt' % n.lower()
             with open(fname, 'w', encoding='utf-8') as f:
                 f.write('\n'.join(names))
-            w('  nomes gravados em %s; primeiros 60: %s' % (fname, names[:60]))
-            if cnt:
-                ep0 = struct.unpack('<I', data[base + 4:base + 8])[0]
-                dws = [struct.unpack('<I', data[ep0 + 4 * k:ep0 + 8 + 4 * k])[0] for k in range(8) if ep0 + 8 + 4 * k <= len(data)]
-                w('  primeira entrada: ep=0x%x dwords=%s' % (ep0, [hex(d) for d in dws]))
-            w('')
-
-    for n, o, s in chunks:
-        if n == 'VARI' and s >= 8:
-            base = o + 8
-            cnt = struct.unpack('<I', data[base:base + 4])[0]
-            w('VARI: primeiroDWORD=%d tamanho=%d' % (cnt, s))
-            names = []
-            for i in range(min(cnt, 2000)):
-                try:
-                    ep = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
-                    st = None
-                    for cand in range(0, 24, 4):
-                        if ep + cand + 4 <= len(data):
-                            v = struct.unpack('<I', data[ep + cand:ep + cand + 4])[0]
-                            st = read_str(v)
-                            if st:
-                                break
-                    names.append(st if st else '?')
-                except Exception:
-                    names.append('?')
-            fname = 'nomes_vari.txt'
-            with open(fname, 'w', encoding='utf-8') as f:
-                f.write('\n'.join(names))
             w('  gravado em %s; primeiros 80: %s' % (fname, names[:80]))
+            if cnt:
+                try:
+                    ep0 = struct.unpack('<I', data[base + 4:base + 8])[0]
+                    dws = []
+                    for k in range(10):
+                        if ep0 + 8 + 4 * k <= len(data):
+                            dws.append(hex(struct.unpack('<I', data[ep0 + 4 * k:ep0 + 4 + 4 * k])[0]))
+                    w('  primeira entrada ep=0x%x dwords=%s' % (ep0, dws))
+                except Exception as e:
+                    w('  primeira entrada: erro %s' % e)
             w('')
 
     for n, o, s in chunks:
-        if n == 'CODE' and s >= 4:
+        if n in ('CODE', 'TPAG', 'TXTR', 'AUDO', 'VARI', 'FUNC') and s >= 4:
             cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
-            w('CODE: primeiroDWORD=%d (provavel numero de entradas de bytecode)' % cnt)
-        if n == 'TPAG' and s >= 4:
-            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
-            w('TPAG: primeiroDWORD=%d' % cnt)
-        if n == 'TXTR' and s >= 4:
-            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
-            w('TXTR: primeiroDWORD=%d texturas' % cnt)
-        if n == 'AUDO' and s >= 4:
-            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
-            w('AUDO: primeiroDWORD=%d audios' % cnt)
+            w('%s: primeiroDWORD=%d' % (n, cnt))
 
-w('')
-w('=== FIM ===')
-rep.close()
-print('datawin_report.txt ok')
+    w('')
+    w('=== FIM ===')
+    rep.close()
+
+
+import traceback
+try:
+    main()
+except Exception:
+    import traceback as tb
+    with open("erros_datawin.txt", "w", encoding="utf-8") as f:
+        tb.print_exc(file=f)
+    print("ERRO capturado em erros_datawin.txt")

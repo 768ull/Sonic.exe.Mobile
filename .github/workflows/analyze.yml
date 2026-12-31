@@ -47,16 +47,20 @@ jobs:
           while IFS= read -r b; do echo "===== $b ====="; cat "$b"; echo; done < bat_list.txt > bat_contents.txt || true
 
       - name: Reconstruir SONIC.EXE
-        run: python3 tools/reconstruct.py
+        run: python3 tools/reconstruct.py || true
+        continue-on-error: true
 
       - name: Analisar data.win
-        run: python3 tools/analyze_datawin.py
+        run: python3 tools/analyze_datawin.py || true
+        continue-on-error: true
 
       - name: Dissecar recursos do SONIC.EXE
-        run: python3 tools/rsrc_extract.py || echo "FALHA no rsrc" > erros_rsrc.txt
+        run: python3 tools/rsrc_extract.py || true
+        continue-on-error: true
 
       - name: Relatorio dos executaveis
-        run: python3 tools/exe_report.py
+        run: python3 tools/exe_report.py || true
+        continue-on-error: true
 
       - name: Upload de artefatos
         uses: actions/upload-artifact@v4
@@ -76,5 +80,5 @@ jobs:
           cp /tmp/results/*.txt .
           ls -la
           git add -A
-          git commit -m "Analise fase 2a: nomes de recursos e recursos embutidos (automatico)" || echo "nada para commitar"
+          git commit -m "Analise fase 2b: resultados com traceback blindado (automatico)" || echo "nada para commitar"
           git push origin analysis --force
