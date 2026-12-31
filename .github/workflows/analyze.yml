@@ -65,10 +65,39 @@ jobs:
       - name: Reconstruir e validar SONIC.EXE por SHA-256
         run: python3 tools/reconstruct.py
 
-      - name: Analisar contêineres PE e data.win
+      - name: Extrair o CABINET interno do instalador original
         run: |
-          python3 tools/analyze_datawin.py
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libarchive-tools
           python3 tools/rsrc_extract.py
+          CAB=carved/10_CABINET_2057.cab
+          test -s "$CAB"
+          mkdir -p assets/installer_payload
+          bsdtar -xf "$CAB" -C assets/installer_payload
+          test -s assets/installer_payload/data.win
+          test -s assets/installer_payload/Sonic7.exe
+          test -s assets/installer_payload/D3DX9_43.dll
+          test "$(find assets/installer_payload -maxdepth 1 -type f -name '*.ogg' | wc -l)" -eq 14
+          cp assets/data.win assets/data.win.release
+          cp assets/installer_payload/data.win assets/data.win
+          {
+            echo "SONIC.EXE é um instalador PE32 com recurso CABINET interno."
+            echo "Arquivos extraídos do CABINET:"
+            find assets/installer_payload -maxdepth 1 -type f -printf "%f %s bytes\\n" | sort
+            echo
+            echo "Hashes do conteúdo real instalado:"
+            sha256sum assets/installer_payload/*
+            echo
+            echo "Comparação do data.win solto do Release com o data.win do instalador:"
+            sha256sum assets/data.win.release assets/data.win
+            if cmp -s assets/data.win.release assets/data.win; then
+              echo "Os arquivos são idênticos."
+            else
+              echo "DIVERGÊNCIA: o data.win solto não é idêntico ao data.win dentro do instalador."
+            fi
+          } | tee embedded_payload_report.txt
+          python3 tools/analyze_datawin.py
           python3 tools/exe_report.py
 
       - name: Preparar UndertaleModTool CLI para Linux
@@ -89,6 +118,7 @@ jobs:
         run: |
           mkdir -p analysis_dump
           "$UTMT_CLI" info assets/data.win | tee utmt_info.txt
+          "$UTMT_CLI" info assets/data.win.release | tee utmt_info_release_datawin.txt
           "$UTMT_CLI" dump assets/data.win \
             --output analysis_dump \
             --code UMT_DUMP_ALL \
@@ -96,6 +126,42 @@ jobs:
             --textures \
             --sprites \
             --verbose 2>&1 | tee utmt_dump.log
+          "$UTMT_CLI" dump assets/data.win.release \
+            --output analysis_dump_release \
+            --code UMT_DUMP_ALL \
+            --strings \
+            --verbose 2>&1 | tee utmt_dump_release.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          original = Path("analysis_dump/CodeEntries")
+          release = Path("analysis_dump_release/CodeEntries")
+          a = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in original.glob("*.gml")}
+          b = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in release.glob("*.gml")}
+          names = sorted(set(a) | set(b))
+          only_original = sorted(set(a) - set(b))
+          only_release = sorted(set(b) - set(a))
+          changed = [n for n in names if n in a and n in b and a[n] != b[n]]
+          lines = [
+              "COMPARAÇÃO DOS CÓDIGOS GML: data.win DO INSTALADOR x data.win SOLTO",
+              f"GML no instalador: {len(a)}",
+              f"GML no arquivo solto: {len(b)}",
+              f"Somente no instalador: {len(only_original)}",
+              f"Somente no arquivo solto: {len(only_release)}",
+              f"Com conteúdo diferente: {len(changed)}",
+              "",
+              "ARQUIVOS DIFERENTES:",
+              *changed,
+              "",
+              "SOMENTE NO INSTALADOR:",
+              *only_original,
+              "",
+              "SOMENTE NO ARQUIVO SOLTO:",
+              *only_release,
+          ]
+          Path("gml_version_comparison.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          print("\\n".join(lines))
+          PY
 
       - name: Exportar audio interno sem modificar data.win
         run: |
@@ -138,7 +204,8 @@ jobs:
             cat utmt_normalized_info.txt >> "$REPORT"
             mkdir -p converted_game
             cp "$NORMALIZED" converted_game/data.win
-            sha256sum converted_game/data.win > converted_datawin_sha256.txt
+            cp assets/installer_payload/*.ogg converted_game/
+            sha256sum converted_game/data.win converted_game/*.ogg > converted_datawin_sha256.txt
             sudo apt-get update >/tmp/gmr-apt.log 2>&1
             sudo apt-get install -y --no-install-recommends build-essential cmake libsdl2-dev libbz2-dev >/tmp/gmr-install.log 2>&1
             install_status=$?
@@ -201,9 +268,16 @@ jobs:
             extracted_inventory.txt
             bat_contents.txt
             leia-me-pacotes.txt
+            embedded_payload_report.txt
+            assets/installer_payload/
+            assets/data.win.release
             datawin_strings.txt
             utmt_info.txt
+            utmt_info_release_datawin.txt
             utmt_dump.log
+            utmt_dump_release.log
+            analysis_dump_release/
+            gml_version_comparison.txt
             utmt_sounds.log
             gml_analysis_report.txt
             gamemaker_export_inventory.txt
@@ -212,7 +286,7 @@ jobs:
             utmt_upgrade.log
             utmt_normalized_info.txt
             converted_datawin_sha256.txt
-            converted_game/data.win
+            converted_game/
             gmrunner_check.log
             gmrunner_smoke.log
             analysis_dump/
