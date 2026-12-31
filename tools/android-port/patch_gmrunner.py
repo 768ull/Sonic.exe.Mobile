@@ -120,8 +120,8 @@ patch("src/runtime/Input.h", [
 
 patch("src/runtime/lib/AudioInputLib.cpp", [
     (
-        '// ---- keyboard\n// Key codes outside 0-255 (games store unbound controls as -4, noone) are never down, as in GameMaker; mapping them to 0 (vk_nokey) made them "pressed" whenever every key was released.\n',
-        '// ---- keyboard\n// GameMaker Studio 1 touch overlays register GUI-space rectangles that act as held keys.\nGMFN(YoYo_AddVirtualKey) {\n    if (argc < 5) return Value(-1.0);\n    return Value(static_cast<double>(rt.input.addVirtualKey(D(0), D(1), D(2), D(3), I(4))));\n}\n\n// Key codes outside 0-255 (games store unbound controls as -4, noone) are never down, as in GameMaker; mapping them to 0 (vk_nokey) made them "pressed" whenever every key was released.\n'
+        '// ---- keyboard\n',
+        '// ---- keyboard\n// GameMaker Studio 1 touch overlays register GUI-space rectangles that act as held keys.\nGMFN(YoYo_AddVirtualKey) {\n    if (argc < 5) return Value(-1.0);\n    return Value(static_cast<double>(rt.input.addVirtualKey(D(0), D(1), D(2), D(3), I(4))));\n}\n'
     ),
     (
         'void registerInputBuiltins(Runner& rt) {\n    GMREG(keyboard_check);',
