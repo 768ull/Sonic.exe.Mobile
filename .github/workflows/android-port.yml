@@ -1,0 +1,168 @@
+name: Android - Sonic.EXE Mobile
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/android-port.yml"
+      - "tools/android-port/**"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout do projeto
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar SDK, NDK e CMake
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;26.3.11579264"
+          yes | sdkmanager --licenses
+
+      - name: Baixar artefato da análise original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p analysis_bundle
+          gh run download 53017642161 --repo 768ull/Sonic.exe.Mobile --name sonic-original-game-analysis --dir analysis_bundle
+          test -s analysis_bundle/converted_game/data.win
+          test -s analysis_bundle/reconstruction_report.txt
+          test -d analysis_bundle/analysis_dump/Sounds
+          echo "DATAWIN_SHA256=$(sha256sum analysis_bundle/converted_game/data.win | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "SONIC_GAME_BUILD: converted data.win from validated original; source executable SHA-256 c648e72f2d223792a076026f1532b2545b61bd19bbd3a18c22722b95bfae5cb8"
+
+      - name: Obter runtime GameMaker com suporte Android
+        run: |
+          git clone https://github.com/KliffDesaix/gmrunner.git gmrunner
+          git -C gmrunner checkout c9ce8403ae25732d50c2b10e633a900b1ad1d36c
+          cd gmrunner
+          tools/fetch-deps.sh sdl2
+          test -f third_party/SDL2/CMakeLists.txt
+          test -f android/gradlew
+
+      - name: Preparar jogo offline dentro do APK
+        run: |
+          set -euo pipefail
+          mkdir -p gmrunner/android/app/src/main/assets/sonic/Recovered_Audio
+          cp analysis_bundle/converted_game/data.win gmrunner/android/app/src/main/assets/sonic/data.win
+          cp analysis_bundle/analysis_dump/Sounds/*.wav gmrunner/android/app/src/main/assets/sonic/Recovered_Audio/
+          cat > gmrunner/android/app/src/main/assets/sonic/gmrunner.ini <<'EOF'
+          title = SONIC.EXE
+          touch_controls = on
+          menu_shortcut = none
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("gmrunner/android/app/src/main/java/org/gmrunner/app/Games.kt")
+          s = p.read_text()
+          marker = "    fun scan(root: File): List<Game> ="
+          method = '''    // Installs the bundled Sonic game locally on first launch. No network or extra download.
+              fun installBundled(context: Context, root: File) {
+                  val target = File(root, "Sonic.exe")
+                  if (File(target, "data.win").isFile) return
+                  fun copyTree(assetPath: String, destination: File) {
+                      val children = context.assets.list(assetPath) ?: emptyArray()
+                      if (children.isEmpty()) {
+                          destination.parentFile?.mkdirs()
+                          context.assets.open(assetPath).use { input ->
+                              destination.outputStream().use { output -> input.copyTo(output) }
+                          }
+                      } else {
+                          destination.mkdirs()
+                          for (child in children) copyTree("$assetPath/$child", File(destination, child))
+                      }
+                  }
+                  copyTree("sonic", target)
+              }
+
+          '''
+          if marker not in s:
+              raise SystemExit("Games.scan insertion point not found")
+          s = s.replace(marker, method + marker, 1)
+          p.write_text(s)
+
+          p = Path("gmrunner/android/app/src/main/java/org/gmrunner/app/LauncherActivity.kt")
+          s = p.read_text()
+          old = '''        val r = Games.root(context)
+                  val found = withContext(Dispatchers.IO) { Games.scan(r) }'''
+          new = '''        val r = Games.root(context)
+                  val found = withContext(Dispatchers.IO) {
+                      Games.installBundled(context, r)
+                      Games.scan(r)
+                  }'''
+          if old not in s:
+              raise SystemExit("Launcher game scan block not found")
+          s = s.replace(old, new, 1)
+          p.write_text(s)
+
+          p = Path("gmrunner/android/app/src/main/AndroidManifest.xml")
+          s = p.read_text().replace('android:label="gmRunner"', 'android:label="Sonic.EXE Mobile"')
+          s = s.replace('android:name=".GameActivity"\n            android:process=":game"', 'android:name=".GameActivity"\n            android:process=":game"\n            android:screenOrientation="landscape"')
+          p.write_text(s)
+          PY
+          test -s gmrunner/android/app/src/main/assets/sonic/data.win
+          du -sh gmrunner/android/app/src/main/assets/sonic
+
+      - name: Verificar compatibilidade do data.win
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake libsdl2-dev
+          cmake -S gmrunner -B gmrunner/build -DCMAKE_BUILD_TYPE=Release -DGMR_PRIVATE=0
+          cmake --build gmrunner/build -j2
+          gmrunner/build/gmrunner "$PWD/gmrunner/android/app/src/main/assets/sonic" --check | tee android_compatibility.txt
+          gmrunner/build/gmrunner "$PWD/gmrunner/android/app/src/main/assets/sonic" --smoke --smoke-boot 900 --smoke-frames 90 | tee android_smoke.txt
+
+      - name: Compilar APK Android arm64
+        working-directory: gmrunner/android
+        env:
+          GMR_PRIVATE: "0"
+          GRADLE_OPTS: "-Xmx5g -Dorg.gradle.daemon=false -Dkotlin.daemon.jvm.options=-Xmx2g"
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon clean assembleRelease
+
+      - name: Validar APK gerado
+        run: |
+          set -euo pipefail
+          APK=gmrunner/android/app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | tee apk_badging.txt
+          unzip -l "$APK" | grep -E 'assets/sonic/(data.win|gmrunner.ini)' | tee apk_game_assets.txt
+          sha256sum "$APK" | tee apk_sha256.txt
+          cp "$APK" SonicEXE-Mobile.apk
+
+      - name: Publicar APK no pré-lançamento Sonic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload Sonic SonicEXE-Mobile.apk --repo 768ull/Sonic.exe.Mobile --clobber
+
+      - name: Guardar APK e relatórios como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: SonicEXE-Mobile-Android-APK
+          path: |
+            SonicEXE-Mobile.apk
+            apk_sha256.txt
+            apk_badging.txt
+            apk_game_assets.txt
+            android_compatibility.txt
+            android_smoke.txt
+          if-no-files-found: error
+          compression-level: 0
