@@ -1,0 +1,78 @@
+name: Fase 1 - Analise e reconstrucao do Sonic.exe
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+      - "tools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar anexos da release Sonic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets
+          gh release download Sonic --repo 768ull/Sonic.exe.Mobile --dir assets
+          ls -la assets
+
+      - name: Verificar SHA-256 dos anexos
+        run: |
+          cd assets
+          sha256sum * | tee ../hashes_assets.txt
+
+      - name: Extrair os tres pacotes
+        run: |
+          mkdir -p extracted
+          for z in assets/SONIC_ENVIO_1.zip assets/SONIC_ENVIO_2.zip assets/SONIC_ENVIO_3.zip; do
+            d="extracted/$(basename "$z" .zip)"
+            mkdir -p "$d"
+            unzip -o "$z" -d "$d" || echo "FALHA ao extrair $z" >> erros.txt
+          done
+          { echo "--- Inventario (tamanho em bytes / caminho) ---";
+            find extracted -type f -printf "%10s  %p\n" | sort -k2;
+            echo "--- SHA-256 por arquivo ---";
+            find extracted -type f -exec sha256sum {} + | sort -k2; } > extracted_inventory.txt
+          cat erros.txt || true
+
+      - name: Conteudo dos arquivos .bat
+        run: |
+          find extracted assets -iname "*.bat" -print > bat_list.txt || true
+          while IFS= read -r b; do echo "===== $b ====="; cat "$b"; echo; done < bat_list.txt > bat_contents.txt || true
+
+      - name: Reconstruir SONIC.EXE
+        run: python3 tools/reconstruct.py || echo "FALHA na reconstrucao" > erros_reconstrucao.txt
+
+      - name: Analisar data.win
+        run: python3 tools/analyze_datawin.py || echo "FALHA na analise do data.win" > erros_datawin.txt
+
+      - name: Relatorio dos executaveis
+        run: python3 tools/exe_report.py || echo "FALHA no relatorio de executaveis" > erros_exe.txt
+
+      - name: Upload de artefatos
+        uses: actions/upload-artifact@v4
+        with:
+          name: analise-fase-1
+          path: "*.txt"
+          if-no-files-found: warn
+
+      - name: Publicar resultados na branch analysis
+        run: |
+          mkdir -p /tmp/results
+          cp -v *.txt /tmp/results/ || true
+          git config user.name "vibe-analysis-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan analysis
+          git rm -rf --quiet . || true
+          cp /tmp/results/*.txt .
+          ls -la
+          git add -A
+          git commit -m "Analise fase 1: inventario, reconstrucao e data.win (automatico)" || echo "nada para commitar"
+          git push origin analysis --force
