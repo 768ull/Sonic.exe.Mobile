@@ -40,7 +40,6 @@ jobs:
             find extracted -type f -printf "%10s  %p\n" | sort -k2;
             echo "--- SHA-256 por arquivo ---";
             find extracted -type f -exec sha256sum {} + | sort -k2; } > extracted_inventory.txt
-          cat erros.txt || true
 
       - name: Conteudo dos arquivos .bat
         run: |
@@ -48,13 +47,16 @@ jobs:
           while IFS= read -r b; do echo "===== $b ====="; cat "$b"; echo; done < bat_list.txt > bat_contents.txt || true
 
       - name: Reconstruir SONIC.EXE
-        run: python3 tools/reconstruct.py || echo "FALHA na reconstrucao" > erros_reconstrucao.txt
+        run: python3 tools/reconstruct.py
 
       - name: Analisar data.win
-        run: python3 tools/analyze_datawin.py || echo "FALHA na analise do data.win" > erros_datawin.txt
+        run: python3 tools/analyze_datawin.py
+
+      - name: Dissecar recursos do SONIC.EXE
+        run: python3 tools/rsrc_extract.py || echo "FALHA no rsrc" > erros_rsrc.txt
 
       - name: Relatorio dos executaveis
-        run: python3 tools/exe_report.py || echo "FALHA no relatorio de executaveis" > erros_exe.txt
+        run: python3 tools/exe_report.py
 
       - name: Upload de artefatos
         uses: actions/upload-artifact@v4
@@ -74,5 +76,5 @@ jobs:
           cp /tmp/results/*.txt .
           ls -la
           git add -A
-          git commit -m "Analise fase 1: inventario, reconstrucao e data.win (automatico)" || echo "nada para commitar"
+          git commit -m "Analise fase 2a: nomes de recursos e recursos embutidos (automatico)" || echo "nada para commitar"
           git push origin analysis --force

@@ -20,97 +20,136 @@ if not os.path.exists(path):
     path = hits[0] if hits else None
 
 if not path:
-    w('data.win nao encontrado em assets/ nem em extracted/')
+    w('data.win nao encontrado')
 else:
     data = open(path, 'rb').read()
-    w('arquivo: %s' % path)
-    w('tamanho: %d' % len(data))
-    w('sha256: %s' % sha(path))
-    if data[:4] != b'FORM':
-        w('cabecalho FORM nao encontrado; nao parece um data.win do GameMaker')
-    else:
-        total = struct.unpack('<I', data[4:8])[0]
-        w('FORM: %d bytes' % total)
-        off = 8
-        chunks = []
-        while off + 8 <= len(data):
-            name = data[off:off + 4]
-            if not valid_chunk_name(name):
-                w('chunk invalido em 0x%x: %r; encerrando varredura' % (off, name))
-                break
-            size = struct.unpack('<I', data[off + 4:off + 8])[0]
-            chunks.append((name.decode('latin-1'), off, size))
-            off += 8 + size
-        w('')
-        w('chunks encontrados (%d):' % len(chunks))
-        for n, o, s in chunks:
-            w('  %-5s offset=0x%08x tamanho=%d' % (n, o, s))
+    w('arquivo: %s tamanho=%d sha256=%s' % (path, len(data), sha(path)))
+    total = struct.unpack('<I', data[4:8])[0]
+    w('FORM: %d bytes' % total)
+    off = 8
+    chunks = []
+    while off + 8 <= len(data):
+        name = data[off:off + 4]
+        if not valid_chunk_name(name):
+            w('chunk invalido em 0x%x: %r' % (off, name))
+            break
+        size = struct.unpack('<I', data[off + 4:off + 8])[0]
+        chunks.append((name.decode('latin-1'), off, size))
+        off += 8 + size
 
-        def read_str(ptr):
-            if ptr + 4 > len(data):
-                return None
-            slen = struct.unpack('<I', data[ptr:ptr + 4])[0]
-            if ptr + 4 + slen > len(data):
-                return None
-            return data[ptr + 4:ptr + 4 + slen].decode('utf-8', 'replace')
+    w('')
+    w('chunks (%d):' % len(chunks))
+    for n, o, s in chunks:
+        w('  %-5s offset=0x%08x tamanho=%d' % (n, o, s))
 
-        w('')
-        for n, o, s in chunks:
-            if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'PATH', 'FONT', 'SCPT', 'SEQN', 'EXTN') and s >= 8:
-                base = o + 8
-                cnt = struct.unpack('<I', data[base:base + 4])[0]
-                if cnt > 200000:
-                    w('%s: contagem suspeita (%d); pulado' % (n, cnt))
-                    continue
-                names = []
-                for i in range(cnt):
-                    try:
-                        ep = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
-                        nptr = struct.unpack('<I', data[ep:ep + 4])[0]
-                        names.append(read_str(nptr) or '?')
-                    except Exception:
-                        names.append('?')
-                fname = 'nomes_%s.txt' % n.lower()
-                with open(fname, 'w', encoding='utf-8') as f:
-                    f.write('\n'.join(names))
-                w('%s: %d entradas; nomes gravados em %s' % (n, cnt, fname))
-                w('  primeiros 120 nomes: %s' % names[:120])
+    def read_str(ptr):
+        if ptr is None or ptr + 4 > len(data) or ptr < 0:
+            return None
+        slen = struct.unpack('<I', data[ptr:ptr + 4])[0]
+        if slen == 0 or slen > 4096 or ptr + 4 + slen > len(data):
+            return None
+        s = data[ptr + 4:ptr + 4 + slen]
+        try:
+            t = s.decode('utf-8')
+        except Exception:
+            return None
+        if all((32 <= ord(ch) < 127) or ch in '\n\r\t' for ch in t):
+            return t
+        return None
 
-        # GEN8: metadados basicos
-        for n, o, s in chunks:
-            if n == 'GEN8':
-                b = data[o + 8:o + 8 + min(s, 200)]
-                w('')
-                w('GEN8 (primeiros 200 bytes, hex): %s' % b[:60].hex())
+    # mapa de ponteiros STRG
+    strmap = {}
+    for n, o, s in chunks:
+        if n == 'STRG' and s >= 8:
+            base = o + 8
+            cnt = struct.unpack('<I', data[base:base + 4])[0]
+            w('')
+            w('STRG: %d strings' % cnt)
+            allstr = []
+            for i in range(cnt):
                 try:
-                    # possivel ponteiro para nome do jogo no inicio
-                    for cand in range(8, 40, 4):
-                        ptr = struct.unpack('<I', data[o + 8 + cand:o + 12 + cand])[0]
-                        st = read_str(ptr)
-                        if st and 2 <= len(st) <= 60 and all(32 <= ord(ch) < 127 for ch in st):
-                            w('GEN8 possivel nome do jogo (offset %d): %r' % (cand, st))
+                    ptr = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
+                    st = read_str(ptr)
+                    strmap[ptr] = st or '<ilegivel>'
+                    allstr.append((ptr, st))
                 except Exception:
-                    pass
+                    allstr.append((0, None))
+            with open('datawin_strings.txt', 'w', encoding='utf-8') as f:
+                f.write('\n'.join((str(p) + '\t' + (t if t else '<ilegivel>')) for p, t in allstr))
+            w('todas as strings gravadas em datawin_strings.txt (formato: offset\ttexto)')
+            break
 
-        for n, o, s in chunks:
-            if n == 'STRG' and s >= 8:
-                base = o + 8
-                cnt = struct.unpack('<I', data[base:base + 4])[0]
-                w('')
-                w('STRG: %d strings' % cnt)
-                strs = []
-                for i in range(cnt):
-                    try:
-                        ptr = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
-                        strs.append(read_str(ptr) or '<ilegivel>')
-                    except Exception:
-                        strs.append('<ilegivel>')
-                with open('datawin_strings.txt', 'w', encoding='utf-8') as f:
-                    f.write('\n'.join(strs))
-                w('primeiras 150 strings:')
-                for t in strs[:150]:
-                    w('  %r' % t)
-                break
+    w('')
+    for n, o, s in chunks:
+        if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'SCPT', 'FONT') and s >= 8:
+            base = o + 8
+            cnt = struct.unpack('<I', data[base:base + 4])[0]
+            w('%s: %d entradas (diagnostico de ponteiros)' % (n, cnt))
+            names = []
+            for i in range(min(cnt, 500)):
+                try:
+                    ep = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
+                except Exception:
+                    names.append('?'); continue
+                found = None
+                for cand in range(0, 40, 4):
+                    if ep + cand + 4 <= len(data):
+                        v = struct.unpack('<I', data[ep + cand:ep + cand + 4])[0]
+                        st = read_str(v)
+                        if st:
+                            found = st
+                            break
+                if found is None and ep in strmap:
+                    found = strmap[ep]
+                names.append(found if found else '?')
+            fname = 'nomes_%s.txt' % n.lower()
+            with open(fname, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(names))
+            w('  nomes gravados em %s; primeiros 60: %s' % (fname, names[:60]))
+            if cnt:
+                ep0 = struct.unpack('<I', data[base + 4:base + 8])[0]
+                dws = [struct.unpack('<I', data[ep0 + 4 * k:ep0 + 8 + 4 * k])[0] for k in range(8) if ep0 + 8 + 4 * k <= len(data)]
+                w('  primeira entrada: ep=0x%x dwords=%s' % (ep0, [hex(d) for d in dws]))
+            w('')
+
+    for n, o, s in chunks:
+        if n == 'VARI' and s >= 8:
+            base = o + 8
+            cnt = struct.unpack('<I', data[base:base + 4])[0]
+            w('VARI: primeiroDWORD=%d tamanho=%d' % (cnt, s))
+            names = []
+            for i in range(min(cnt, 2000)):
+                try:
+                    ep = struct.unpack('<I', data[base + 4 + 4 * i:base + 8 + 4 * i])[0]
+                    st = None
+                    for cand in range(0, 24, 4):
+                        if ep + cand + 4 <= len(data):
+                            v = struct.unpack('<I', data[ep + cand:ep + cand + 4])[0]
+                            st = read_str(v)
+                            if st:
+                                break
+                    names.append(st if st else '?')
+                except Exception:
+                    names.append('?')
+            fname = 'nomes_vari.txt'
+            with open(fname, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(names))
+            w('  gravado em %s; primeiros 80: %s' % (fname, names[:80]))
+            w('')
+
+    for n, o, s in chunks:
+        if n == 'CODE' and s >= 4:
+            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
+            w('CODE: primeiroDWORD=%d (provavel numero de entradas de bytecode)' % cnt)
+        if n == 'TPAG' and s >= 4:
+            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
+            w('TPAG: primeiroDWORD=%d' % cnt)
+        if n == 'TXTR' and s >= 4:
+            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
+            w('TXTR: primeiroDWORD=%d texturas' % cnt)
+        if n == 'AUDO' and s >= 4:
+            cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
+            w('AUDO: primeiroDWORD=%d audios' % cnt)
 
 w('')
 w('=== FIM ===')
