@@ -3,6 +3,7 @@
 from pathlib import Path
 
 ROOT = Path("gmrunner")
+BUNDLE_VERSION = "sonic-mobile-bundle-2"
 manifest = ROOT / "android/app/src/main/AndroidManifest.xml"
 gradle = ROOT / "android/app/build.gradle"
 activity = ROOT / "android/app/src/main/java/org/gmrunner/app/GameActivity.java"
