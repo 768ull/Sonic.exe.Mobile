@@ -6,7 +6,7 @@ using UndertaleModLib.Models;
 
 EnsureDataLoaded();
 
-string outputDir = Path.Combine(Path.GetDirectoryName(FilePath), "analysis_dump", "Sounds");
+string outputDir = Path.Combine(Directory.GetCurrentDirectory(), "analysis_dump", "Sounds");
 Directory.CreateDirectory(outputDir);
 
 int exported = 0;
@@ -22,7 +22,7 @@ IList<UndertaleEmbeddedAudio> LoadGroup(UndertaleSound sound)
     string relativePath = sound.AudioGroup != null && !string.IsNullOrEmpty(sound.AudioGroup.Path.Content)
         ? sound.AudioGroup.Path.Content
         : "audiogroup" + sound.GroupID + ".dat";
-    string groupPath = Path.Combine(Path.GetDirectoryName(FilePath), relativePath);
+    string groupPath = Path.Combine(Directory.GetCurrentDirectory(), "assets", relativePath);
     if (!File.Exists(groupPath))
         return null;
 

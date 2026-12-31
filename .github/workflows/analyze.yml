@@ -101,7 +101,7 @@ jobs:
         run: |
           "$UTMT_CLI" load assets/data.win \
             --scripts tools/export_sounds.csx \
-            --output analysis_dump \
+            --output /tmp/sonic-datawin-audio-export-copy.win \
             --verbose 2>&1 | tee utmt_sounds.log
 
       - name: Analisar codigo GML, entradas e recursos exportados
@@ -115,38 +115,43 @@ jobs:
             printf "Texturas PNG: "; find analysis_dump/EmbeddedTextures -type f -name '*.png' 2>/dev/null | wc -l;
             printf "Audio: "; find analysis_dump/Sounds -type f ! -name 'export_report.txt' 2>/dev/null | wc -l; } > gamemaker_export_inventory.txt
 
-      - name: Testar VM nativa GMRunner com bytecode legado 13
+      - name: Converter bytecode legado e testar a VM nativa GMRunner
         shell: bash
         run: |
           set +e
           REPORT=gmrunner_compatibility_report.txt
-          echo "GMRunner commit: c9ce8403ae25732d50c2b10e633a900b1ad1d36c" > "$REPORT"
-          echo "data.win SHA-256:" >> "$REPORT"
+          NORMALIZED=/tmp/SONIC_BYTECODE15.data.win
+          echo "Arquivo original: assets/data.win" > "$REPORT"
           sha256sum assets/data.win >> "$REPORT"
-          sudo apt-get update >/tmp/gmr-apt.log 2>&1
-          sudo apt-get install -y --no-install-recommends build-essential cmake libsdl2-dev libbz2-dev >/tmp/gmr-install.log 2>&1
-          if [ $? -ne 0 ]; then
-            echo "RESULTADO: dependencias do teste nativo nao puderam ser instaladas." >> "$REPORT"
+          echo "Versao original: bytecode 13 (GameMaker 1.x antigo)" >> "$REPORT"
+          "$UTMT_CLI" load assets/data.win \
+            --scripts tools/upgrade_bytecode.csx \
+            --output "$NORMALIZED" \
+            --verbose >/tmp/utmt-upgrade.log 2>&1
+          convert_status=$?
+          echo "UndertaleModTool convert status: $convert_status" >> "$REPORT"
+          cat /tmp/utmt-upgrade.log >> "$REPORT"
+          if [ $convert_status -ne 0 ] || [ ! -s "$NORMALIZED" ]; then
+            echo "RESULTADO: conversao para bytecode 15 falhou; original preservado." >> "$REPORT"
           else
-            git clone https://github.com/KliffDesaix/gmrunner.git /tmp/gmrunner >/tmp/gmr-clone.log 2>&1
-            if [ $? -ne 0 ]; then
-              echo "RESULTADO: nao foi possivel obter o codigo-fonte do GMRunner." >> "$REPORT"
+            "$UTMT_CLI" info "$NORMALIZED" > utmt_normalized_info.txt 2>&1
+            cat utmt_normalized_info.txt >> "$REPORT"
+            mkdir -p converted_game
+            cp "$NORMALIZED" converted_game/data.win
+            sha256sum converted_game/data.win > converted_datawin_sha256.txt
+            sudo apt-get update >/tmp/gmr-apt.log 2>&1
+            sudo apt-get install -y --no-install-recommends build-essential cmake libsdl2-dev libbz2-dev >/tmp/gmr-install.log 2>&1
+            install_status=$?
+            echo "Runtime build dependencies status: $install_status" >> "$REPORT"
+            if [ $install_status -ne 0 ]; then
+              echo "RESULTADO: nao foi possivel instalar as dependencias do teste nativo." >> "$REPORT"
             else
-              git -C /tmp/gmrunner checkout c9ce8403ae25732d50c2b10e633a900b1ad1d36c >> "$REPORT" 2>&1
-              python3 - <<'PY' >> "$REPORT" 2>&1
-          from pathlib import Path
-          path = Path("/tmp/gmrunner/src/data/DataWin.cpp")
-          source = path.read_text()
-          old = "if (gen.bytecodeVersion < 15) {"
-          new = "if (gen.bytecodeVersion < 13) {"
-          if source.count(old) != 1:
-              raise SystemExit("nao foi possivel localizar unicamente a verificacao de versao")
-          path.write_text(source.replace(old, new))
-          print("Apenas a barreira de versao minima foi ajustada de 15 para 13 para este teste.")
-          PY
-              if [ $? -ne 0 ]; then
-                echo "RESULTADO: nao foi possivel preparar o teste com bytecode 13." >> "$REPORT"
+              git clone https://github.com/KliffDesaix/gmrunner.git /tmp/gmrunner >/tmp/gmr-clone.log 2>&1
+              clone_status=$?
+              if [ $clone_status -ne 0 ]; then
+                echo "RESULTADO: nao foi possivel obter o codigo-fonte GMRunner." >> "$REPORT"
               else
+                git -C /tmp/gmrunner checkout c9ce8403ae25732d50c2b10e633a900b1ad1d36c >> "$REPORT" 2>&1
                 cmake -S /tmp/gmrunner -B /tmp/gmrunner/build -DCMAKE_BUILD_TYPE=Release >/tmp/gmr-cmake.log 2>&1
                 cmake_status=$?
                 if [ $cmake_status -eq 0 ]; then
@@ -158,27 +163,27 @@ jobs:
                 echo "CMake status: $cmake_status" >> "$REPORT"
                 echo "Build status: $build_status" >> "$REPORT"
                 if [ $build_status -ne 0 ]; then
-                  echo "--- Final do log de compilacao ---" >> "$REPORT"
                   tail -80 /tmp/gmr-build.log /tmp/gmr-cmake.log >> "$REPORT" 2>&1
                   echo "RESULTADO: runtime nativo nao compilou." >> "$REPORT"
                 else
-                  /tmp/gmrunner/build/gmrunner "$GITHUB_WORKSPACE/assets" --check >/tmp/gmr-check.log 2>&1
+                  /tmp/gmrunner/build/gmrunner "$GITHUB_WORKSPACE/converted_game" --check >/tmp/gmr-check.log 2>&1
                   check_status=$?
                   echo "GMRunner --check status: $check_status" >> "$REPORT"
                   cat /tmp/gmr-check.log >> "$REPORT"
-                  /tmp/gmrunner/build/gmrunner "$GITHUB_WORKSPACE/assets" --smoke --smoke-boot 900 --smoke-frames 90 >/tmp/gmr-smoke.log 2>&1
+                  /tmp/gmrunner/build/gmrunner "$GITHUB_WORKSPACE/converted_game" --smoke --smoke-boot 900 --smoke-frames 90 >/tmp/gmr-smoke.log 2>&1
                   smoke_status=$?
                   echo "GMRunner --smoke status: $smoke_status" >> "$REPORT"
                   tail -160 /tmp/gmr-smoke.log >> "$REPORT"
                   if [ $check_status -eq 0 ] && [ $smoke_status -eq 0 ]; then
-                    echo "RESULTADO: bytecode 13 aceito e teste automatico de salas concluido." >> "$REPORT"
+                    echo "RESULTADO: formato 15 aceito e smoke test concluido." >> "$REPORT"
                   else
-                    echo "RESULTADO: o teste encontrou incompatibilidades; consultar os logs acima." >> "$REPORT"
+                    echo "RESULTADO: formato 15 foi criado, mas a VM encontrou incompatibilidades no check/smoke." >> "$REPORT"
                   fi
                 fi
               fi
             fi
           fi
+          cp /tmp/utmt-upgrade.log utmt_upgrade.log 2>/dev/null || true
           cp /tmp/gmr-check.log gmrunner_check.log 2>/dev/null || true
           cp /tmp/gmr-smoke.log gmrunner_smoke.log 2>/dev/null || true
           cat "$REPORT"
@@ -203,6 +208,11 @@ jobs:
             gml_analysis_report.txt
             gamemaker_export_inventory.txt
             gmrunner_compatibility_report.txt
+            bytecode_upgrade_report.txt
+            utmt_upgrade.log
+            utmt_normalized_info.txt
+            converted_datawin_sha256.txt
+            converted_game/data.win
             gmrunner_check.log
             gmrunner_smoke.log
             analysis_dump/
