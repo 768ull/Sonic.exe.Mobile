@@ -37,7 +37,7 @@ jobs:
 
       - name: Baixar os dados recuperados do instalador original
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p analysis_bundle
@@ -132,7 +132,7 @@ jobs:
 
       - name: Publicar APK no pré-lançamento Sonic
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload Sonic SonicEXE-Mobile.apk --repo 768ull/Sonic.exe.Mobile --clobber
 
