@@ -137,7 +137,7 @@ jobs:
           p = Path("gmrunner/android/app/src/main/AndroidManifest.xml")
           s = p.read_text().replace('android:label="gmRunner"', 'android:label="Sonic.EXE Mobile"')
           s = s.replace('android:name=".GameActivity"\\n            android:process=":game"',
-                        'android:name=".GameActivity"\\n            android:process=":game"\\n            android:screenOrientation="landscape"')
+                        'android:name=".GameActivity"\n            android:process=":game"\n            android:screenOrientation="landscape"')
           p.write_text(s)
           PY
           test -s "$GAME/data.win"
