@@ -11,6 +11,9 @@ rep = open('datawin_report.txt', 'w', encoding='utf-8')
 def w(s=''):
     rep.write(s + '\n')
 
+def valid_chunk_name(b):
+    return len(b) == 4 and all((65 <= c <= 90) or (48 <= c <= 57) for c in b)
+
 path = 'assets/data.win'
 if not os.path.exists(path):
     hits = glob.glob('extracted/**/data.win', recursive=True)
@@ -32,7 +35,7 @@ else:
         chunks = []
         while off + 8 <= len(data):
             name = data[off:off + 4]
-            if not all(65 <= c <= 90 for c in name):
+            if not valid_chunk_name(name):
                 w('chunk invalido em 0x%x: %r; encerrando varredura' % (off, name))
                 break
             size = struct.unpack('<I', data[off + 4:off + 8])[0]
@@ -40,13 +43,8 @@ else:
             off += 8 + size
         w('')
         w('chunks encontrados (%d):' % len(chunks))
-        known_list = {'SOND','AGRP','SPRT','BGND','PATH','SCPT','FONT','TMLN','OBJT','ROOM','TPAG','CODE','VARI','FUNC','STRG','TXTR','AUDO','EXTN','SHDR','SEQN','TAGS','GEN8'}
         for n, o, s in chunks:
-            line = '  %-5s offset=0x%08x tamanho=%d' % (n, o, s)
-            if n in known_list and s >= 4:
-                cnt = struct.unpack('<I', data[o + 8:o + 12])[0]
-                line += '  primeiroDWORD=%d' % cnt
-            w(line)
+            w('  %-5s offset=0x%08x tamanho=%d' % (n, o, s))
 
         def read_str(ptr):
             if ptr + 4 > len(data):
@@ -56,8 +54,9 @@ else:
                 return None
             return data[ptr + 4:ptr + 4 + slen].decode('utf-8', 'replace')
 
+        w('')
         for n, o, s in chunks:
-            if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'PATH', 'FONT', 'SCPT', 'SEQN') and s >= 8:
+            if n in ('SPRT', 'OBJT', 'ROOM', 'SOND', 'BGND', 'PATH', 'FONT', 'SCPT', 'SEQN', 'EXTN') and s >= 8:
                 base = o + 8
                 cnt = struct.unpack('<I', data[base:base + 4])[0]
                 if cnt > 200000:
@@ -74,9 +73,24 @@ else:
                 fname = 'nomes_%s.txt' % n.lower()
                 with open(fname, 'w', encoding='utf-8') as f:
                     f.write('\n'.join(names))
-                w('')
                 w('%s: %d entradas; nomes gravados em %s' % (n, cnt, fname))
-                w('  primeiros 100 nomes: %s' % names[:100])
+                w('  primeiros 120 nomes: %s' % names[:120])
+
+        # GEN8: metadados basicos
+        for n, o, s in chunks:
+            if n == 'GEN8':
+                b = data[o + 8:o + 8 + min(s, 200)]
+                w('')
+                w('GEN8 (primeiros 200 bytes, hex): %s' % b[:60].hex())
+                try:
+                    # possivel ponteiro para nome do jogo no inicio
+                    for cand in range(8, 40, 4):
+                        ptr = struct.unpack('<I', data[o + 8 + cand:o + 12 + cand])[0]
+                        st = read_str(ptr)
+                        if st and 2 <= len(st) <= 60 and all(32 <= ord(ch) < 127 for ch in st):
+                            w('GEN8 possivel nome do jogo (offset %d): %r' % (cand, st))
+                except Exception:
+                    pass
 
         for n, o, s in chunks:
             if n == 'STRG' and s >= 8:
